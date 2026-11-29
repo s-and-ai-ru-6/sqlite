@@ -1,0 +1,98 @@
+{
+  "task_id": "R08-T024",
+  "student": "Sudhanshu Khetan (2601010435)",
+  "tool_versions": {
+    "sqlite3": "3.54.0 2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2be5373aapl (64-bit)",
+    "python3": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]"
+  },
+  "runs": {
+    "learner_stub": {
+      "returncode": 0,
+      "pass_count": 0,
+      "total_count": 9,
+      "unsolved": true
+    },
+    "refactored_reference": {
+      "returncode": 0,
+      "test_count": 9,
+      "results": [
+        {
+          "description": "empty strands",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "description": "single letter identical strands",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "description": "single letter different strands",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "description": "long identical strands",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "description": "long different strands",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "description": "disallow first strand longer",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "description": "disallow second strand longer",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "description": "disallow empty first strand",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "description": "disallow empty second strand",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        }
+      ]
+    },
+    "agreement_check": {
+      "agreed_case_count": 9,
+      "status": "pass"
+    }
+  }
+}

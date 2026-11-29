@@ -1,0 +1,9 @@
+Task R08-T023 Verification Summary
+Student: Sudhanshu Khetan (2601010435)
+SQLite Version: 3.54.0 2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2be5373aapl (64-bit)
+Python Version: 3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]
+Executed Test Count: 4
+Reference All Pass: True
+Learner Stub Unsolved: True
+Mutant Rejected: True (by 'single letter')
+Rejecting Message: Result for {"1":["A"]} is <{"a":"1"}> but should be <{"a":1}>

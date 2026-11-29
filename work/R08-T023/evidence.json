@@ -1,0 +1,100 @@
+{
+  "task_id": "R08-T023",
+  "student": "Sudhanshu Khetan (2601010435)",
+  "tool_versions": {
+    "sqlite3": "3.54.0 2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2be5373aapl (64-bit)",
+    "python3": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]"
+  },
+  "runs": {
+    "learner_stub": {
+      "returncode": 1,
+      "pass_count": 0,
+      "total_count": 0,
+      "unsolved": true
+    },
+    "reference": {
+      "returncode": 0,
+      "test_count": 4,
+      "results": [
+        {
+          "name": "single letter",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "name": "single score with multiple letters",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "name": "multiple scores with multiple letters",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "name": "multiple scores with differing numbers of letters",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        }
+      ]
+    },
+    "mutant": {
+      "mutant_diff": "- TRIM(path, '$.\"') + 0\n+ TRIM(path, '$.\"')",
+      "returncode": 0,
+      "rejecting_test": {
+        "name": "single letter",
+        "status": "fail",
+        "message": "Result for {\"1\":[\"A\"]} is <{\"a\":\"1\"}> but should be <{\"a\":1}>",
+        "output": null,
+        "test_code": null,
+        "task_id": null
+      },
+      "all_results": [
+        {
+          "name": "single letter",
+          "status": "fail",
+          "message": "Result for {\"1\":[\"A\"]} is <{\"a\":\"1\"}> but should be <{\"a\":1}>",
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "name": "single score with multiple letters",
+          "status": "fail",
+          "message": "Result for {\"1\":[\"A\",\"E\",\"I\",\"O\",\"U\"]} is <{\"a\":\"1\",\"e\":\"1\",\"i\":\"1\",\"o\":\"1\",\"u\":\"1\"}> but should be <{\"a\":1,\"e\":1,\"i\":1,\"o\":1,\"u\":1}>",
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "name": "multiple scores with multiple letters",
+          "status": "fail",
+          "message": "Result for {\"1\":[\"A\",\"E\"],\"2\":[\"D\",\"G\"]} is <{\"a\":\"1\",\"d\":\"2\",\"e\":\"1\",\"g\":\"2\"}> but should be <{\"a\":1,\"d\":2,\"e\":1,\"g\":2}>",
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "name": "multiple scores with differing numbers of letters",
+          "status": "fail",
+          "message": "Result for {\"1\":[\"A\",\"E\",\"I\",\"O\",\"U\",\"L\",\"N\",\"R\",\"S\",\"T\"],\"2\":[\"D\",\"G\"],\"3\":[\"B\",\"C\",\"M\",\"P\"],\"4\":[\"F\",\"H\",\"V\",\"W\",\"Y\"],\"5\":[\"K\"],\"8\":[\"J\",\"X\"],\"10\":[\"Q\",\"Z\"]} is <{\"a\":\"1\",\"b\":\"3\",\"c\":\"3\",\"d\":\"2\",\"e\":\"1\",\"f\":\"4\",\"g\":\"2\",\"h\":\"4\",\"i\":\"1\",\"j\":\"8\",\"k\":\"5\",\"l\":\"1\",\"m\":\"3\",\"n\":\"1\",\"o\":\"1\",\"p\":\"3\",\"q\":\"10\",\"r\":\"1\",\"s\":\"1\",\"t\":\"1\",\"u\":\"1\",\"v\":\"4\",\"w\":\"4\",\"x\":\"8\",\"y\":\"4\",\"z\":\"10\"}> but should be <{\"a\":1,\"b\":3,\"c\":3,\"d\":2,\"e\":1,\"f\":4,\"g\":2,\"h\":4,\"i\":1,\"j\":8,\"k\":5,\"l\":1,\"m\":3,\"n\":1,\"o\":1,\"p\":3,\"q\":10,\"r\":1,\"s\":1,\"t\":1,\"u\":1,\"v\":4,\"w\":4,\"x\":8,\"y\":4,\"z\":10}>",
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        }
+      ]
+    }
+  }
+}

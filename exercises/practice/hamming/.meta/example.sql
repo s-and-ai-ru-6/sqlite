@@ -1,33 +1,39 @@
+-- Invariant: The Hamming distance is only defined for sequences of equal length.
+-- Unequal-length strands are invalid: set an explanatory error message and leave result NULL.
 UPDATE hamming
 SET
   error = 'strands must be of equal length'
 WHERE
   LENGTH(strand1) != LENGTH(strand2);
 
+-- For equal-length strands, compare characters position-by-position.
+-- The recursive CTE peels each strand character-by-character from the head:
+-- remaining_strand1 / remaining_strand2 track the uncompared tail,
+-- while current_char1 / current_char2 hold the single character compared at each step.
 UPDATE hamming
 SET
   result = (
     WITH RECURSIVE
-      rcte (string1, string2, char1, char2) AS (
+      char_pairs (remaining_strand1, remaining_strand2, current_char1, current_char2) AS (
         VALUES
           (strand1, strand2, '', '')
         UNION ALL
         SELECT
-          SUBSTRING(string1, 2),
-          SUBSTRING(string2, 2),
-          SUBSTRING(string1, 1, 1),
-          SUBSTRING(string2, 1, 1)
+          SUBSTRING(remaining_strand1, 2),
+          SUBSTRING(remaining_strand2, 2),
+          SUBSTRING(remaining_strand1, 1, 1),
+          SUBSTRING(remaining_strand2, 1, 1)
         FROM
-          rcte
+          char_pairs
         WHERE
-          string1 <> ''
+          remaining_strand1 <> ''
       )
     SELECT
       COUNT(*)
     FROM
-      rcte
+      char_pairs
     WHERE
-      char1 != char2
+      current_char1 != current_char2
   )
 WHERE
   LENGTH(strand1) = LENGTH(strand2);

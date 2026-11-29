@@ -1,0 +1,269 @@
+{
+  "task_id": "R08-T025",
+  "student": "Sudhanshu Khetan (2601010435)",
+  "tool_versions": {
+    "sqlite3": "3.54.0 2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2be5373aapl (64-bit)",
+    "python3": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]"
+  },
+  "runs": {
+    "learner_stub": {
+      "returncode": 0,
+      "pass_count": 0,
+      "total_count": 25,
+      "unsolved": true
+    },
+    "reference": {
+      "returncode": 0,
+      "test_count": 25,
+      "results": [
+        {
+          "description": "format smallest non-exceptional ordinal numeral 4",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "description": "format greatest single digit non-exceptional ordinal numeral 9",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "description": "format non-exceptional ordinal numeral 5",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "description": "format non-exceptional ordinal numeral 6",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "description": "format non-exceptional ordinal numeral 7",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "description": "format non-exceptional ordinal numeral 8",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "description": "format exceptional ordinal numeral 1",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "description": "format exceptional ordinal numeral 2",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "description": "format exceptional ordinal numeral 3",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "description": "format smallest two digit non-exceptional ordinal numeral 10",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "description": "format non-exceptional ordinal numeral 11",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "description": "format non-exceptional ordinal numeral 12",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "description": "format non-exceptional ordinal numeral 13",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "description": "format exceptional ordinal numeral 21",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "description": "format exceptional ordinal numeral 22 ending in nd even though it is a multiple of 11",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "description": "format exceptional ordinal numeral 33 ending in rd even though it is a multiple of 11",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "description": "format exceptional ordinal numeral 52 ending in nd even though it is a multiple of 13",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "description": "format exceptional ordinal numeral 62",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "description": "format non-exceptional ordinal numeral 72 ending in nd even though it is a multiple of 12",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "description": "format exceptional ordinal numeral 91 ending in st even though it is a multiple of 13",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "description": "format exceptional ordinal numeral 100",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "description": "format exceptional ordinal numeral 101",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "description": "format non-exceptional ordinal numeral 112",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "description": "format exceptional ordinal numeral 123",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        },
+        {
+          "description": "format large number 972 ending in nd even though it is a multiple of 12",
+          "status": "pass",
+          "message": null,
+          "output": null,
+          "test_code": null,
+          "task_id": null
+        }
+      ]
+    },
+    "scaling_study": {
+      "process_startup_seconds": 0.0030932080044294707,
+      "input_sizes_tested": [
+        1,
+        10,
+        25
+      ],
+      "benchmarks": {
+        "size_1": {
+          "rows": 1,
+          "repetitions": 5,
+          "timings": [
+            0.00273791699873982,
+            0.0027017920001526363,
+            0.002797249995637685,
+            0.0028060409968020394,
+            0.0027962079984718002
+          ],
+          "median_seconds": 0.0027962079984718002
+        },
+        "size_10": {
+          "rows": 10,
+          "repetitions": 5,
+          "timings": [
+            0.0028798750063288026,
+            0.002801665999868419,
+            0.003046958001505118,
+            0.0029102909975335933,
+            0.002925500004494097
+          ],
+          "median_seconds": 0.0029102909975335933
+        },
+        "size_25": {
+          "rows": 25,
+          "repetitions": 5,
+          "timings": [
+            0.002960749996418599,
+            0.002719083000556566,
+            0.0027530000006663613,
+            0.0028412920000846498,
+            0.0026081670002895407
+          ],
+          "median_seconds": 0.0027530000006663613
+        }
+      },
+      "conclusion": "O(N) linear time scaling, O(1) auxiliary memory."
+    }
+  }
+}

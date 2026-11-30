@@ -1,0 +1,200 @@
+{
+  "task": "R08-T036",
+  "exercise": "exercises/practice/square-root",
+  "files_from_config": {
+    "solution": "square-root.sql",
+    "test": "square-root_test.sql",
+    "example": ".meta/example.sql"
+  },
+  "enabled_cases": 6,
+  "executed_cases": 6,
+  "results": {
+    "reference (newton)": [
+      {
+        "description": "root of 1",
+        "status": "pass",
+        "message": null,
+        "output": null,
+        "test_code": null,
+        "task_id": null
+      },
+      {
+        "description": "root of 4",
+        "status": "pass",
+        "message": null,
+        "output": null,
+        "test_code": null,
+        "task_id": null
+      },
+      {
+        "description": "root of 25",
+        "status": "pass",
+        "message": null,
+        "output": null,
+        "test_code": null,
+        "task_id": null
+      },
+      {
+        "description": "root of 81",
+        "status": "pass",
+        "message": null,
+        "output": null,
+        "test_code": null,
+        "task_id": null
+      },
+      {
+        "description": "root of 196",
+        "status": "pass",
+        "message": null,
+        "output": null,
+        "test_code": null,
+        "task_id": null
+      },
+      {
+        "description": "root of 65025",
+        "status": "pass",
+        "message": null,
+        "output": null,
+        "test_code": null,
+        "task_id": null
+      }
+    ],
+    "alternative (binary search)": [
+      {
+        "description": "root of 1",
+        "status": "pass",
+        "message": null,
+        "output": null,
+        "test_code": null,
+        "task_id": null
+      },
+      {
+        "description": "root of 4",
+        "status": "pass",
+        "message": null,
+        "output": null,
+        "test_code": null,
+        "task_id": null
+      },
+      {
+        "description": "root of 25",
+        "status": "pass",
+        "message": null,
+        "output": null,
+        "test_code": null,
+        "task_id": null
+      },
+      {
+        "description": "root of 81",
+        "status": "pass",
+        "message": null,
+        "output": null,
+        "test_code": null,
+        "task_id": null
+      },
+      {
+        "description": "root of 196",
+        "status": "pass",
+        "message": null,
+        "output": null,
+        "test_code": null,
+        "task_id": null
+      },
+      {
+        "description": "root of 65025",
+        "status": "pass",
+        "message": null,
+        "output": null,
+        "test_code": null,
+        "task_id": null
+      }
+    ]
+  },
+  "harness_controls": {
+    "non_zero_child_exit": "sqlite3 exited with 1: Parse error near line 1 of ./square-root.sql: no such table: table_that_does_not_exist",
+    "zero_test_run": "zero test cases were executed",
+    "unsolved_stub": "6 case(s) failed: root of 1: Result for \"1\" is <NULL> but should be <1>; root of 4: Result for \"4\" is <NULL> but should be <2>; root of 25: Result for \"25\" is <NULL> but should be <5>; root of 81: Result for \"81\" is <NULL> but should be <9>; root of 196: Result for \"196\" is <NULL> but should be <14>",
+    "unsolved_stub_passing_cases": 0
+  },
+  "agreement": {
+    "radicands_checked": 3005,
+    "large": {
+      "1000000": {
+        "newton": 1000,
+        "binary": 1000
+      },
+      "152399025": {
+        "newton": 12345,
+        "binary": 12345
+      },
+      "999998000001": {
+        "newton": 999999,
+        "binary": 999999
+      },
+      "1000000000000": {
+        "newton": 1000000,
+        "binary": 1000000
+      },
+      "9223372030926249001": {
+        "newton": 3037000499,
+        "binary": 3037000499
+      }
+    }
+  },
+  "worked_example_196": {
+    "newton": [
+      "196",
+      "98",
+      "50",
+      "26",
+      "16",
+      "14"
+    ],
+    "binary": [
+      "[1,196]",
+      "[1,98]",
+      "[1,49]",
+      "[1,25]",
+      "[14,25]",
+      "[14,19]",
+      "[14,16]",
+      "[14,15]",
+      "[14,14]"
+    ]
+  },
+  "row_counts": [
+    {
+      "radicand": 196,
+      "newton_rows": 6,
+      "binary_rows": 9
+    },
+    {
+      "radicand": 65025,
+      "newton_rows": 11,
+      "binary_rows": 16
+    },
+    {
+      "radicand": 1000000,
+      "newton_rows": 13,
+      "binary_rows": 21
+    },
+    {
+      "radicand": 1000000000000,
+      "newton_rows": 24,
+      "binary_rows": 41
+    }
+  ],
+  "newton_on_non_square_8_first_6": [
+    "8",
+    "4",
+    "3",
+    "2",
+    "3",
+    "2"
+  ],
+  "tools": {
+    "sqlite3": "3.53.4 2026-07-24 19:02:57 bf7c7f30031888f4e796e429ab3978879485813aaca6f641c7b33e4e09459bcc (64-bit)",
+    "python": "3.14.10",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O"
+  }
+}

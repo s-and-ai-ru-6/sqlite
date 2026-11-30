@@ -1,0 +1,26 @@
+R08-T050 evidence
+
+Tool versions:
+- SQLite: 3.54.0
+- Python: 3.12.16
+- jq: 1.7.1
+
+Canonical contract:
+- UUID: af9ffe10-dc13-42d8-a742-e7bdafac449d
+- Description: Say Hi!
+- Input: no canonical input fields
+- Required greeting: Hello, World!
+- Unspecified: extra rows, ordering, whitespace/case normalization, coercion,
+  duplicate rows, and behavior outside the canonical case
+
+Reference verification:
+- Exercise: exercises/practice/hello-world
+- Reference test entries: 1
+- Reference passes: 1/1
+- sqlite3 child exit: 0
+- Result: PASS
+
+Learner safety:
+- Learner stub: exercises/practice/hello-world/hello-world.sql
+- Learner passes: 0/1
+- Maintained learner stub remains unsolved and unchanged.

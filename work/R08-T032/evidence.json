@@ -1,0 +1,144 @@
+{
+  "task": "R08-T032",
+  "exercise": "exercises/practice/grains",
+  "tool_versions": {
+    "python3": "Python 3.12.16",
+    "sqlite3": "3.54.0 2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2be5373aapl (64-bit)",
+    "jq": "jq-1.7.1-apple"
+  },
+  "inputs": {
+    "config_files": {
+      "solution": [
+        "grains.sql"
+      ],
+      "test": [
+        "grains_test.sql"
+      ],
+      "example": [
+        ".meta/example.sql"
+      ],
+      "editor": [
+        "data.csv"
+      ]
+    },
+    "generation_command": "bin/generate_tests grains",
+    "test_command": "sqlite3 -bail < grains_test.sql"
+  },
+  "manifest_validation": {
+    "status": "pass",
+    "tests_toml_total": 11,
+    "tests_toml_enabled": 8,
+    "tests_toml_excluded": 3,
+    "grains_test_cases": 8,
+    "uuids_match_exactly": true,
+    "expected_enabled_uuids": [
+      "9fbde8de-36b2-49de-baf2-cd42d6f28405",
+      "ee1f30c2-01d8-4298-b25d-c677331b5e6d",
+      "10f45584-2fc3-4875-8ec6-666065d1163b",
+      "a7cbe01b-36f4-4601-b053-c5f6ae055170",
+      "c50acc89-8535-44e4-918f-b848ad2817d4",
+      "acd81b46-c2ad-4951-b848-80d15ed5a04f",
+      "c73b470a-5efb-4d53-9ac6-c5f6487f227b",
+      "6eb07385-3659-4b45-a6be-9dc474222750"
+    ],
+    "actual_uuids": [
+      "9fbde8de-36b2-49de-baf2-cd42d6f28405",
+      "ee1f30c2-01d8-4298-b25d-c677331b5e6d",
+      "10f45584-2fc3-4875-8ec6-666065d1163b",
+      "a7cbe01b-36f4-4601-b053-c5f6ae055170",
+      "c50acc89-8535-44e4-918f-b848ad2817d4",
+      "acd81b46-c2ad-4951-b848-80d15ed5a04f",
+      "c73b470a-5efb-4d53-9ac6-c5f6487f227b",
+      "6eb07385-3659-4b45-a6be-9dc474222750"
+    ]
+  },
+  "generator_reproducibility": {
+    "generator_command": "bin/generate_tests grains",
+    "generator_status": "ran",
+    "skip_reason": null,
+    "failure_reason": null,
+    "missing_prerequisites": [],
+    "reproducibility_verified": true,
+    "copy_a_execution": {
+      "command": "/Users/aadvikgemini/.venvs/sqlite-py312/bin/python bin/generate_tests grains",
+      "cwd_type": "isolated_temp_repo",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "copy_b_execution": {
+      "command": "/Users/aadvikgemini/.venvs/sqlite-py312/bin/python bin/generate_tests grains",
+      "cwd_type": "isolated_temp_repo",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "template_create_test_table_exists": false,
+    "template_data_exists": true,
+    "comparison": {
+      "generated_file": "data.csv",
+      "data_csv_matches_between_copies": true,
+      "data_csv_matches_source": true,
+      "hand_maintained_test_file": "grains_test.sql",
+      "grains_test_untouched_by_generator": true
+    }
+  },
+  "reference_sqlite_tests": {
+    "status": "pass",
+    "expected": {
+      "returncode": 0,
+      "min_tests": 1,
+      "expected_count": 8,
+      "all_status": "pass"
+    },
+    "actual": {
+      "returncode": 0,
+      "executed_count": 8,
+      "passed_count": 8,
+      "failed_count": 0,
+      "all_passed": true,
+      "tests": [
+        {
+          "name": "grains on square 1",
+          "status": "pass"
+        },
+        {
+          "name": "grains on square 2",
+          "status": "pass"
+        },
+        {
+          "name": "grains on square 3",
+          "status": "pass"
+        },
+        {
+          "name": "grains on square 4",
+          "status": "pass"
+        },
+        {
+          "name": "grains on square 16",
+          "status": "pass"
+        },
+        {
+          "name": "grains on square 32",
+          "status": "pass"
+        },
+        {
+          "name": "grains on square 64",
+          "status": "pass"
+        },
+        {
+          "name": "returns the total number of grains on the board",
+          "status": "pass"
+        }
+      ]
+    }
+  },
+  "working_tree_integrity": {
+    "learner_stub_path": "grains.sql",
+    "learner_stub_unchanged": true,
+    "learner_stub_sha256": "7965a4ecde30a8c29e40c3f0cc35d3dc9dccedf1cb4b29eff661ff15a966ce24",
+    "test_file_path": "grains_test.sql",
+    "test_file_unchanged": true,
+    "test_file_sha256": "43064b0382e7b4785f7205193c5cba665bfdfd58e334418dcd622db47341986b"
+  }
+}

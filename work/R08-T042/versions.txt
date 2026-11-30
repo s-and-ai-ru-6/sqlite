@@ -1,0 +1,6 @@
+python (check) 3.14.6
+python (generator) Python 3.14.6
+jinja2 3.1.6
+sqlite3 3.54.0 2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2be5373aapl (64-bit)
+problem-specifications commit 58a752d5d7678acddf1e8b11009319eaec364520
+platform macOS-27.2.1-arm64-arm-64bit-Mach-O

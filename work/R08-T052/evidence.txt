@@ -1,0 +1,32 @@
+R08-T052 evidence
+
+Tool versions:
+- SQLite: 3.54.0
+- Python: 3.12.16
+- Jinja2: 3.1.6
+- jq: 1.7.1
+
+Reference verification:
+- Solution: exercises/practice/word-count/word-count.sql
+- Test: exercises/practice/word-count/word-count_test.sql
+- Example: exercises/practice/word-count/.meta/example.sql
+- The scratch copy replaced only the solution copy with the reference.
+- sqlite3 exit status: 0
+- output.json entries: 14
+- Reference passes: 14/14
+- Result: PASS
+
+Learner stub:
+- The original learner stub was copied but not modified.
+- The baseline learner run is intentionally unresolved and was not recorded as a pass.
+
+Generation verification:
+- Generator: python3.12 bin/generate_tests exercises/practice/word-count
+- Canonical cache: ~/.cache/exercism/configlet/problem-specifications
+- Two fresh copies generated identical create_test_table.sql.
+- Two fresh copies generated identical data.csv.
+- Result: PASS
+
+Malformed issue text:
+- The issue contains :1} instead of a UUID or case name.
+- The actual apostrophe-focused entries were resolved from tests.toml and canonical-data.json.

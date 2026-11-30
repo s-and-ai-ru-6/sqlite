@@ -1,0 +1,203 @@
+{
+  "task": "R08-T028",
+  "exercise": "exercises/practice/wordy",
+  "tool_versions": {
+    "python3": "Python 3.9.6",
+    "sqlite3": "3.54.0 2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2be5373aapl (64-bit)",
+    "jq": "jq-1.7.1-apple"
+  },
+  "inputs": {
+    "config_files": {
+      "solution": [
+        "wordy.sql"
+      ],
+      "test": [
+        "wordy_test.sql"
+      ],
+      "example": [
+        ".meta/example.sql"
+      ]
+    },
+    "tests_toml_count": 27,
+    "command": "sqlite3 -bail < wordy_test.sql"
+  },
+  "metadata_fixture_checks": [
+    {
+      "name": "real-config",
+      "expected": "pass",
+      "actual": "pass",
+      "expected_reason": null,
+      "actual_reason": null,
+      "resolved_files": {
+        "solution": [
+          "wordy.sql"
+        ],
+        "test": [
+          "wordy_test.sql"
+        ],
+        "example": [
+          ".meta/example.sql"
+        ]
+      },
+      "passed_expectation": true
+    },
+    {
+      "name": "missing-reference",
+      "expected": "fail",
+      "actual": "fail",
+      "expected_reason": "missing-reference",
+      "actual_reason": "missing-reference",
+      "message": "Declared file for 'example' does not exist: .meta/nonexistent_example.sql (resolved: /Users/aadvikgemini/Documents/SNAI-Homework/sqlite-assignment/exercises/practice/wordy/.meta/nonexistent_example.sql)",
+      "passed_expectation": true
+    },
+    {
+      "name": "missing-test",
+      "expected": "fail",
+      "actual": "fail",
+      "expected_reason": "missing-test",
+      "actual_reason": "missing-test",
+      "message": "Declared file for 'test' does not exist: nonexistent_wordy_test.sql (resolved: /Users/aadvikgemini/Documents/SNAI-Homework/sqlite-assignment/exercises/practice/wordy/nonexistent_wordy_test.sql)",
+      "passed_expectation": true
+    },
+    {
+      "name": "outside-exercise",
+      "expected": "fail",
+      "actual": "fail",
+      "expected_reason": "outside-exercise",
+      "actual_reason": "outside-exercise",
+      "message": "Parent traversal ('..') is not allowed for 'solution': ../two-fer/two-fer.sql",
+      "passed_expectation": true
+    }
+  ],
+  "sqlite_test_run": {
+    "expected": {
+      "returncode": 0,
+      "min_tests": 1,
+      "expected_count": 27,
+      "all_status": "pass"
+    },
+    "actual": {
+      "returncode": 0,
+      "executed_count": 27,
+      "passed_count": 27,
+      "failed_count": 0,
+      "all_passed": true,
+      "tests": [
+        {
+          "description": "just a number",
+          "status": "pass"
+        },
+        {
+          "description": "just a zero",
+          "status": "pass"
+        },
+        {
+          "description": "just a negative number",
+          "status": "pass"
+        },
+        {
+          "description": "addition",
+          "status": "pass"
+        },
+        {
+          "description": "addition with a left hand zero",
+          "status": "pass"
+        },
+        {
+          "description": "addition with a right hand zero",
+          "status": "pass"
+        },
+        {
+          "description": "more addition",
+          "status": "pass"
+        },
+        {
+          "description": "addition with negative numbers",
+          "status": "pass"
+        },
+        {
+          "description": "large addition",
+          "status": "pass"
+        },
+        {
+          "description": "subtraction",
+          "status": "pass"
+        },
+        {
+          "description": "multiplication",
+          "status": "pass"
+        },
+        {
+          "description": "division",
+          "status": "pass"
+        },
+        {
+          "description": "multiple additions",
+          "status": "pass"
+        },
+        {
+          "description": "addition and subtraction",
+          "status": "pass"
+        },
+        {
+          "description": "multiple subtraction",
+          "status": "pass"
+        },
+        {
+          "description": "subtraction then addition",
+          "status": "pass"
+        },
+        {
+          "description": "multiple multiplication",
+          "status": "pass"
+        },
+        {
+          "description": "addition and multiplication",
+          "status": "pass"
+        },
+        {
+          "description": "multiple division",
+          "status": "pass"
+        },
+        {
+          "description": "unknown operation",
+          "status": "pass"
+        },
+        {
+          "description": "Non math question",
+          "status": "pass"
+        },
+        {
+          "description": "reject problem missing an operand",
+          "status": "pass"
+        },
+        {
+          "description": "reject problem with no operands or operators",
+          "status": "pass"
+        },
+        {
+          "description": "reject two operations in a row",
+          "status": "pass"
+        },
+        {
+          "description": "reject two numbers in a row",
+          "status": "pass"
+        },
+        {
+          "description": "reject postfix notation",
+          "status": "pass"
+        },
+        {
+          "description": "reject prefix notation",
+          "status": "pass"
+        }
+      ]
+    }
+  },
+  "learner_stub_unchanged": {
+    "path": "wordy.sql",
+    "sha256_before": "46d389da1fe360e197c50bf306dacb63cc92e26f9439e9916b76dc86ac95fb77",
+    "sha256_after": "46d389da1fe360e197c50bf306dacb63cc92e26f9439e9916b76dc86ac95fb77",
+    "unchanged": true
+  }
+}

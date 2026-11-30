@@ -1,0 +1,482 @@
+[
+  {
+    "scenario": "refactor is a pure rename (no logic, dependency or API change)",
+    "checks": {
+      "tokens identical after mapping renames": true,
+      "refactor actually changed something": true
+    },
+    "ok": true
+  },
+  {
+    "scenario": "before and after give identical results on all fixture rows",
+    "checks": {
+      "same rows": true,
+      "16 rows compared": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true
+    },
+    "ok": true,
+    "rows": 16
+  },
+  {
+    "scenario": "refactored reference passes all enabled cases",
+    "checks": {
+      "exit status": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true,
+      "16 cases executed": true
+    },
+    "ok": true,
+    "args": [],
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "runner_summary": {
+      "slug": "anagram",
+      "executed": 16,
+      "passed": 16,
+      "cases": [
+        {
+          "name": "no matches",
+          "status": "pass"
+        },
+        {
+          "name": "detects two anagrams",
+          "status": "pass"
+        },
+        {
+          "name": "does not detect anagram subsets",
+          "status": "pass"
+        },
+        {
+          "name": "detects anagram",
+          "status": "pass"
+        },
+        {
+          "name": "detects three anagrams",
+          "status": "pass"
+        },
+        {
+          "name": "detects multiple anagrams with different case",
+          "status": "pass"
+        },
+        {
+          "name": "does not detect non-anagrams with identical checksum",
+          "status": "pass"
+        },
+        {
+          "name": "detects anagrams case-insensitively",
+          "status": "pass"
+        },
+        {
+          "name": "detects anagrams using case-insensitive subject",
+          "status": "pass"
+        },
+        {
+          "name": "detects anagrams using case-insensitive possible matches",
+          "status": "pass"
+        },
+        {
+          "name": "does not detect an anagram if the original word is repeated",
+          "status": "pass"
+        },
+        {
+          "name": "anagrams must use all letters exactly once",
+          "status": "pass"
+        },
+        {
+          "name": "words are not anagrams of themselves",
+          "status": "pass"
+        },
+        {
+          "name": "words are not anagrams of themselves even if letter case is partially different",
+          "status": "pass"
+        },
+        {
+          "name": "words are not anagrams of themselves even if letter case is completely different",
+          "status": "pass"
+        },
+        {
+          "name": "words other than themselves can be anagrams",
+          "status": "pass"
+        }
+      ],
+      "failed": [],
+      "enabled_in_tests_toml": 16,
+      "exit": 0
+    }
+  },
+  {
+    "scenario": "original reference passes all enabled cases",
+    "checks": {
+      "exit status": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true,
+      "16 cases executed": true
+    },
+    "ok": true,
+    "args": [
+      "--reference",
+      "work/R08-T044/inputs/example_before.sql"
+    ],
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "runner_summary": {
+      "slug": "anagram",
+      "executed": 16,
+      "passed": 16,
+      "cases": [
+        {
+          "name": "no matches",
+          "status": "pass"
+        },
+        {
+          "name": "detects two anagrams",
+          "status": "pass"
+        },
+        {
+          "name": "does not detect anagram subsets",
+          "status": "pass"
+        },
+        {
+          "name": "detects anagram",
+          "status": "pass"
+        },
+        {
+          "name": "detects three anagrams",
+          "status": "pass"
+        },
+        {
+          "name": "detects multiple anagrams with different case",
+          "status": "pass"
+        },
+        {
+          "name": "does not detect non-anagrams with identical checksum",
+          "status": "pass"
+        },
+        {
+          "name": "detects anagrams case-insensitively",
+          "status": "pass"
+        },
+        {
+          "name": "detects anagrams using case-insensitive subject",
+          "status": "pass"
+        },
+        {
+          "name": "detects anagrams using case-insensitive possible matches",
+          "status": "pass"
+        },
+        {
+          "name": "does not detect an anagram if the original word is repeated",
+          "status": "pass"
+        },
+        {
+          "name": "anagrams must use all letters exactly once",
+          "status": "pass"
+        },
+        {
+          "name": "words are not anagrams of themselves",
+          "status": "pass"
+        },
+        {
+          "name": "words are not anagrams of themselves even if letter case is partially different",
+          "status": "pass"
+        },
+        {
+          "name": "words are not anagrams of themselves even if letter case is completely different",
+          "status": "pass"
+        },
+        {
+          "name": "words other than themselves can be anagrams",
+          "status": "pass"
+        }
+      ],
+      "failed": [],
+      "enabled_in_tests_toml": 16,
+      "exit": 0
+    }
+  },
+  {
+    "scenario": "learner stub is still unsolved",
+    "checks": {
+      "exit status": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true
+    },
+    "ok": true,
+    "args": [
+      "--reference",
+      "exercises/practice/anagram/anagram.sql"
+    ],
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "runner_summary": {
+      "slug": "anagram",
+      "executed": 16,
+      "passed": 0,
+      "cases": [
+        {
+          "name": "no matches",
+          "status": "fail"
+        },
+        {
+          "name": "detects two anagrams",
+          "status": "fail"
+        },
+        {
+          "name": "does not detect anagram subsets",
+          "status": "fail"
+        },
+        {
+          "name": "detects anagram",
+          "status": "fail"
+        },
+        {
+          "name": "detects three anagrams",
+          "status": "fail"
+        },
+        {
+          "name": "detects multiple anagrams with different case",
+          "status": "fail"
+        },
+        {
+          "name": "does not detect non-anagrams with identical checksum",
+          "status": "fail"
+        },
+        {
+          "name": "detects anagrams case-insensitively",
+          "status": "fail"
+        },
+        {
+          "name": "detects anagrams using case-insensitive subject",
+          "status": "fail"
+        },
+        {
+          "name": "detects anagrams using case-insensitive possible matches",
+          "status": "fail"
+        },
+        {
+          "name": "does not detect an anagram if the original word is repeated",
+          "status": "fail"
+        },
+        {
+          "name": "anagrams must use all letters exactly once",
+          "status": "fail"
+        },
+        {
+          "name": "words are not anagrams of themselves",
+          "status": "fail"
+        },
+        {
+          "name": "words are not anagrams of themselves even if letter case is partially different",
+          "status": "fail"
+        },
+        {
+          "name": "words are not anagrams of themselves even if letter case is completely different",
+          "status": "fail"
+        },
+        {
+          "name": "words other than themselves can be anagrams",
+          "status": "fail"
+        }
+      ],
+      "failed": [
+        {
+          "name": "no matches",
+          "message": "Result for \"{\"subject\":\"diaper\",\"candidates\":[\"hello\",\"world\",\"zombies\",\"pants\"]}\" is <NULL> but should be <[]>"
+        },
+        {
+          "name": "detects two anagrams",
+          "message": "Result for \"{\"subject\":\"solemn\",\"candidates\":[\"lemons\",\"cherry\",\"melons\"]}\" is <NULL> but should be <[\"lemons\",\"melons\"]>"
+        },
+        {
+          "name": "does not detect anagram subsets",
+          "message": "Result for \"{\"subject\":\"good\",\"candidates\":[\"dog\",\"goody\"]}\" is <NULL> but should be <[]>"
+        },
+        {
+          "name": "detects anagram",
+          "message": "Result for \"{\"subject\":\"listen\",\"candidates\":[\"enlists\",\"google\",\"inlets\",\"banana\"]}\" is <NULL> but should be <[\"inlets\"]>"
+        },
+        {
+          "name": "detects three anagrams",
+          "message": "Result for \"{\"subject\":\"allergy\",\"candidates\":[\"gallery\",\"ballerina\",\"regally\",\"clergy\",\"largely\",\"leading\"]}\" is <NULL> but should be <[\"gallery\",\"regally\",\"largely\"]>"
+        },
+        {
+          "name": "detects multiple anagrams with different case",
+          "message": "Result for \"{\"subject\":\"nose\",\"candidates\":[\"Eons\",\"ONES\"]}\" is <NULL> but should be <[\"Eons\",\"ONES\"]>"
+        },
+        {
+          "name": "does not detect non-anagrams with identical checksum",
+          "message": "Result for \"{\"subject\":\"mass\",\"candidates\":[\"last\"]}\" is <NULL> but should be <[]>"
+        },
+        {
+          "name": "detects anagrams case-insensitively",
+          "message": "Result for \"{\"subject\":\"Orchestra\",\"candidates\":[\"cashregister\",\"Carthorse\",\"radishes\"]}\" is <NULL> but should be <[\"Carthorse\"]>"
+        },
+        {
+          "name": "detects anagrams using case-insensitive subject",
+          "message": "Result for \"{\"subject\":\"Orchestra\",\"candidates\":[\"cashregister\",\"carthorse\",\"radishes\"]}\" is <NULL> but should be <[\"carthorse\"]>"
+        },
+        {
+          "name": "detects anagrams using case-insensitive possible matches",
+          "message": "Result for \"{\"subject\":\"orchestra\",\"candidates\":[\"cashregister\",\"Carthorse\",\"radishes\"]}\" is <NULL> but should be <[\"Carthorse\"]>"
+        },
+        {
+          "name": "does not detect an anagram if the original word is repeated",
+          "message": "Result for \"{\"subject\":\"go\",\"candidates\":[\"goGoGO\"]}\" is <NULL> but should be <[]>"
+        },
+        {
+          "name": "anagrams must use all letters exactly once",
+          "message": "Result for \"{\"subject\":\"tapper\",\"candidates\":[\"patter\"]}\" is <NULL> but should be <[]>"
+        },
+        {
+          "name": "words are not anagrams of themselves",
+          "message": "Result for \"{\"subject\":\"BANANA\",\"candidates\":[\"BANANA\"]}\" is <NULL> but should be <[]>"
+        },
+        {
+          "name": "words are not anagrams of themselves even if letter case is partially different",
+          "message": "Result for \"{\"subject\":\"BANANA\",\"candidates\":[\"Banana\"]}\" is <NULL> but should be <[]>"
+        },
+        {
+          "name": "words are not anagrams of themselves even if letter case is completely different",
+          "message": "Result for \"{\"subject\":\"BANANA\",\"candidates\":[\"banana\"]}\" is <NULL> but should be <[]>"
+        },
+        {
+          "name": "words other than themselves can be anagrams",
+          "message": "Result for \"{\"subject\":\"LISTEN\",\"candidates\":[\"LISTEN\",\"Silent\"]}\" is <NULL> but should be <[\"Silent\"]>"
+        }
+      ],
+      "enabled_in_tests_toml": 16,
+      "exit": 1
+    }
+  },
+  {
+    "scenario": "mutant without the 'not its own anagram' rule fails",
+    "checks": {
+      "exit status": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true,
+      "self-anagram cases reject it": true
+    },
+    "ok": true,
+    "args": [
+      "--reference",
+      "work/R08-T044/inputs/own_anagram_allowed.sql"
+    ],
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "runner_summary": {
+      "slug": "anagram",
+      "executed": 16,
+      "passed": 12,
+      "cases": [
+        {
+          "name": "no matches",
+          "status": "pass"
+        },
+        {
+          "name": "detects two anagrams",
+          "status": "pass"
+        },
+        {
+          "name": "does not detect anagram subsets",
+          "status": "pass"
+        },
+        {
+          "name": "detects anagram",
+          "status": "pass"
+        },
+        {
+          "name": "detects three anagrams",
+          "status": "pass"
+        },
+        {
+          "name": "detects multiple anagrams with different case",
+          "status": "pass"
+        },
+        {
+          "name": "does not detect non-anagrams with identical checksum",
+          "status": "pass"
+        },
+        {
+          "name": "detects anagrams case-insensitively",
+          "status": "pass"
+        },
+        {
+          "name": "detects anagrams using case-insensitive subject",
+          "status": "pass"
+        },
+        {
+          "name": "detects anagrams using case-insensitive possible matches",
+          "status": "pass"
+        },
+        {
+          "name": "does not detect an anagram if the original word is repeated",
+          "status": "pass"
+        },
+        {
+          "name": "anagrams must use all letters exactly once",
+          "status": "pass"
+        },
+        {
+          "name": "words are not anagrams of themselves",
+          "status": "fail"
+        },
+        {
+          "name": "words are not anagrams of themselves even if letter case is partially different",
+          "status": "fail"
+        },
+        {
+          "name": "words are not anagrams of themselves even if letter case is completely different",
+          "status": "fail"
+        },
+        {
+          "name": "words other than themselves can be anagrams",
+          "status": "fail"
+        }
+      ],
+      "failed": [
+        {
+          "name": "words are not anagrams of themselves",
+          "message": "Result for \"{\"subject\":\"BANANA\",\"candidates\":[\"BANANA\"]}\" is <[\"BANANA\"]> but should be <[]>"
+        },
+        {
+          "name": "words are not anagrams of themselves even if letter case is partially different",
+          "message": "Result for \"{\"subject\":\"BANANA\",\"candidates\":[\"Banana\"]}\" is <[\"Banana\"]> but should be <[]>"
+        },
+        {
+          "name": "words are not anagrams of themselves even if letter case is completely different",
+          "message": "Result for \"{\"subject\":\"BANANA\",\"candidates\":[\"banana\"]}\" is <[\"banana\"]> but should be <[]>"
+        },
+        {
+          "name": "words other than themselves can be anagrams",
+          "message": "Result for \"{\"subject\":\"LISTEN\",\"candidates\":[\"LISTEN\",\"Silent\"]}\" is <[\"LISTEN\",\"Silent\"]> but should be <[\"Silent\"]>"
+        }
+      ],
+      "enabled_in_tests_toml": 16,
+      "exit": 1
+    }
+  },
+  {
+    "scenario": "empty test selection",
+    "checks": {
+      "exit status": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true
+    },
+    "ok": true,
+    "args": [
+      "--only"
+    ],
+    "expected_exit": 2,
+    "actual_exit": 2,
+    "runner_summary": {
+      "slug": "anagram",
+      "executed": 0,
+      "passed": 0,
+      "cases": [],
+      "failed": [],
+      "enabled_in_tests_toml": 16,
+      "exit": 2
+    }
+  }
+]

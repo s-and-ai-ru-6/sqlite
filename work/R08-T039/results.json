@@ -1,0 +1,242 @@
+[
+  {
+    "scenario": "reference passes",
+    "args": [],
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "checks": {
+      "exit status": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true,
+      "named cases pass": true,
+      "case count > 0": true
+    },
+    "runner_summary": {
+      "slug": "collatz-conjecture",
+      "executed": 4,
+      "passed": 4,
+      "cases": [
+        {
+          "name": "zero steps for one",
+          "status": "pass"
+        },
+        {
+          "name": "divide if even",
+          "status": "pass"
+        },
+        {
+          "name": "even and odd steps",
+          "status": "pass"
+        },
+        {
+          "name": "large number of even and odd steps",
+          "status": "pass"
+        }
+      ],
+      "failed": [],
+      "enabled_in_tests_toml": 4,
+      "exit": 0
+    },
+    "stderr": "",
+    "ok": true
+  },
+  {
+    "scenario": "learner stub is still unsolved",
+    "args": [
+      "--reference",
+      "exercises/practice/collatz-conjecture/collatz-conjecture.sql"
+    ],
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "checks": {
+      "exit status": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true
+    },
+    "runner_summary": {
+      "slug": "collatz-conjecture",
+      "executed": 4,
+      "passed": 0,
+      "cases": [
+        {
+          "name": "zero steps for one",
+          "status": "fail"
+        },
+        {
+          "name": "divide if even",
+          "status": "fail"
+        },
+        {
+          "name": "even and odd steps",
+          "status": "fail"
+        },
+        {
+          "name": "large number of even and odd steps",
+          "status": "fail"
+        }
+      ],
+      "failed": [
+        {
+          "name": "zero steps for one",
+          "message": "Result for 1 is <> but should be <0>"
+        },
+        {
+          "name": "divide if even",
+          "message": "Result for 16 is <> but should be <4>"
+        },
+        {
+          "name": "even and odd steps",
+          "message": "Result for 12 is <> but should be <9>"
+        },
+        {
+          "name": "large number of even and odd steps",
+          "message": "Result for 1000000 is <> but should be <152>"
+        }
+      ],
+      "enabled_in_tests_toml": 4,
+      "exit": 1
+    },
+    "stderr": "",
+    "ok": true
+  },
+  {
+    "scenario": "deliberately failing reference (off by one)",
+    "args": [
+      "--reference",
+      "work/R08-T039/inputs/off_by_one.sql"
+    ],
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "checks": {
+      "exit status": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true
+    },
+    "runner_summary": {
+      "slug": "collatz-conjecture",
+      "executed": 4,
+      "passed": 1,
+      "cases": [
+        {
+          "name": "zero steps for one",
+          "status": "pass"
+        },
+        {
+          "name": "divide if even",
+          "status": "fail"
+        },
+        {
+          "name": "even and odd steps",
+          "status": "fail"
+        },
+        {
+          "name": "large number of even and odd steps",
+          "status": "fail"
+        }
+      ],
+      "failed": [
+        {
+          "name": "divide if even",
+          "message": "Result for 16 is <8> but should be <4>"
+        },
+        {
+          "name": "even and odd steps",
+          "message": "Result for 12 is <18> but should be <9>"
+        },
+        {
+          "name": "large number of even and odd steps",
+          "message": "Result for 1000000 is <304> but should be <152>"
+        }
+      ],
+      "enabled_in_tests_toml": 4,
+      "exit": 1
+    },
+    "stderr": "",
+    "ok": true
+  },
+  {
+    "scenario": "empty test selection",
+    "args": [
+      "--only"
+    ],
+    "expected_exit": 2,
+    "actual_exit": 2,
+    "checks": {
+      "exit status": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true
+    },
+    "runner_summary": {
+      "slug": "collatz-conjecture",
+      "executed": 0,
+      "passed": 0,
+      "cases": [],
+      "failed": [],
+      "enabled_in_tests_toml": 4,
+      "exit": 2
+    },
+    "stderr": "",
+    "ok": true
+  },
+  {
+    "scenario": "sqlite3 error (invalid SQL)",
+    "args": [
+      "--reference",
+      "work/R08-T039/inputs/syntax_error.sql"
+    ],
+    "expected_exit": 3,
+    "actual_exit": 3,
+    "checks": {
+      "exit status": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true
+    },
+    "runner_summary": {
+      "slug": "collatz-conjecture",
+      "exit": 3,
+      "error": "sqlite3 exited with 1:\nParse error near line 2 of ./collatz-conjecture.sql: near \";\": syntax error\n  UPDATE collatz SET steps = ;\n               error here ---^"
+    },
+    "stderr": "",
+    "ok": true
+  },
+  {
+    "scenario": "child timeout (endless query)",
+    "args": [
+      "--reference",
+      "work/R08-T039/inputs/endless.sql",
+      "--timeout",
+      "2"
+    ],
+    "expected_exit": 3,
+    "actual_exit": 3,
+    "checks": {
+      "exit status": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true
+    },
+    "runner_summary": {
+      "slug": "collatz-conjecture",
+      "exit": 3,
+      "error": "sqlite3 timed out after 2.0s"
+    },
+    "stderr": "",
+    "ok": true
+  },
+  {
+    "scenario": "interrupted with SIGINT (endless query)",
+    "args": [
+      "--reference",
+      "work/R08-T039/inputs/endless.sql"
+    ],
+    "expected_exit": "non-zero",
+    "actual_exit": -2,
+    "checks": {
+      "exit status non-zero": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true
+    },
+    "runner_summary": null,
+    "stderr": "/subprocess.py\", line 1221, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py\", line 2153, in _communicate\n    ready = selector.select(timeout)\n  File \"/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/selectors.py\", line 398, in select\n    fd_event_list = self._selector.poll(timeout)\nKeyboardInterrupt",
+    "ok": true
+  }
+]

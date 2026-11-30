@@ -1,0 +1,28 @@
+R08-T055 evidence
+
+Tool versions:
+- SQLite: 3.54.0
+- Python: 3.12.16
+- jq: 1.7.1
+
+Reference correctness:
+- Exercise: exercises/practice/proverb
+- Enabled test entries: 6
+- Reference passes: 6/6
+- Learner stub: unchanged
+- Child exit: 0
+
+Complexity:
+- Input size n: number of pieces in the JSON array
+- Recursive adjacent-pair work: n - 1 rows for n > 1
+- Final line: one row
+- Total output: n lines for n > 0
+- Work and returned text are linear in n
+
+Measurements:
+- Correctness sizes: 1, 4, 7 pieces
+- Repetitions: five per size
+- Statistic: median wall time
+- Observed medians: 1 piece = 4.574 ms; 4 pieces = 3.627 ms; 7 pieces = 2.706 ms
+- Scope: includes SQLite process startup and input setup
+- No speedup or asymptotic speed claim from process timing alone

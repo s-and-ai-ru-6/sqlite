@@ -1,3 +1,5 @@
+-- Complexity: for n pieces this emits n - 1 linked lines plus one final line,
+-- so the recursive pass and returned text are both linear in n.
 UPDATE proverb
 SET
   result = ''

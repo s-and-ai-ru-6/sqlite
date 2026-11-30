@@ -1,0 +1,449 @@
+[
+  {
+    "scenario": "decision table matches the enabled test inputs and outcomes exactly",
+    "checks": {
+      "every table row is a real test case": true,
+      "every test case is in the table": true,
+      "no duplicate rows": true,
+      "15 rows": true
+    },
+    "ok": true,
+    "table_rows": 15,
+    "test_cases": 15,
+    "missing_from_table": [],
+    "not_a_test_case": []
+  },
+  {
+    "scenario": "reference passes all enabled cases",
+    "checks": {
+      "exit status": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true,
+      "15 cases executed": true
+    },
+    "ok": true,
+    "args": [],
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "runner_summary": {
+      "slug": "largest-series-product",
+      "executed": 15,
+      "passed": 15,
+      "cases": [
+        {
+          "name": "finds the largest product if span equals length",
+          "status": "pass"
+        },
+        {
+          "name": "can find the largest product of 2 with numbers in order",
+          "status": "pass"
+        },
+        {
+          "name": "can find the largest product of 2",
+          "status": "pass"
+        },
+        {
+          "name": "can find the largest product of 3 with numbers in order",
+          "status": "pass"
+        },
+        {
+          "name": "can find the largest product of 3",
+          "status": "pass"
+        },
+        {
+          "name": "can find the largest product of 5 with numbers in order",
+          "status": "pass"
+        },
+        {
+          "name": "can get the largest product of a big number",
+          "status": "pass"
+        },
+        {
+          "name": "reports zero if the only digits are zero",
+          "status": "pass"
+        },
+        {
+          "name": "reports zero if all spans include zero",
+          "status": "pass"
+        },
+        {
+          "name": "rejects span longer than string length",
+          "status": "pass"
+        },
+        {
+          "name": "reports 1 for empty string and empty product (0 span)",
+          "status": "pass"
+        },
+        {
+          "name": "reports 1 for nonempty string and empty product (0 span)",
+          "status": "pass"
+        },
+        {
+          "name": "rejects empty string and nonzero span",
+          "status": "pass"
+        },
+        {
+          "name": "rejects invalid character in digits",
+          "status": "pass"
+        },
+        {
+          "name": "rejects negative span",
+          "status": "pass"
+        }
+      ],
+      "failed": [],
+      "enabled_in_tests_toml": 15,
+      "exit": 0
+    }
+  },
+  {
+    "scenario": "error checks in reverse order still pass (no ordering requirement)",
+    "checks": {
+      "exit status": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true,
+      "15 cases executed": true
+    },
+    "ok": true,
+    "args": [
+      "--reference",
+      "work/R08-T040/inputs/errors_reordered.sql"
+    ],
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "runner_summary": {
+      "slug": "largest-series-product",
+      "executed": 15,
+      "passed": 15,
+      "cases": [
+        {
+          "name": "finds the largest product if span equals length",
+          "status": "pass"
+        },
+        {
+          "name": "can find the largest product of 2 with numbers in order",
+          "status": "pass"
+        },
+        {
+          "name": "can find the largest product of 2",
+          "status": "pass"
+        },
+        {
+          "name": "can find the largest product of 3 with numbers in order",
+          "status": "pass"
+        },
+        {
+          "name": "can find the largest product of 3",
+          "status": "pass"
+        },
+        {
+          "name": "can find the largest product of 5 with numbers in order",
+          "status": "pass"
+        },
+        {
+          "name": "can get the largest product of a big number",
+          "status": "pass"
+        },
+        {
+          "name": "reports zero if the only digits are zero",
+          "status": "pass"
+        },
+        {
+          "name": "reports zero if all spans include zero",
+          "status": "pass"
+        },
+        {
+          "name": "rejects span longer than string length",
+          "status": "pass"
+        },
+        {
+          "name": "reports 1 for empty string and empty product (0 span)",
+          "status": "pass"
+        },
+        {
+          "name": "reports 1 for nonempty string and empty product (0 span)",
+          "status": "pass"
+        },
+        {
+          "name": "rejects empty string and nonzero span",
+          "status": "pass"
+        },
+        {
+          "name": "rejects invalid character in digits",
+          "status": "pass"
+        },
+        {
+          "name": "rejects negative span",
+          "status": "pass"
+        }
+      ],
+      "failed": [],
+      "enabled_in_tests_toml": 15,
+      "exit": 0
+    }
+  },
+  {
+    "scenario": "mutant without the 'span = 0 gives 1' rule fails",
+    "checks": {
+      "exit status": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true,
+      "the two 0-span cases reject it": true
+    },
+    "ok": true,
+    "args": [
+      "--reference",
+      "work/R08-T040/inputs/no_empty_product.sql"
+    ],
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "runner_summary": {
+      "slug": "largest-series-product",
+      "executed": 15,
+      "passed": 13,
+      "cases": [
+        {
+          "name": "finds the largest product if span equals length",
+          "status": "pass"
+        },
+        {
+          "name": "can find the largest product of 2 with numbers in order",
+          "status": "pass"
+        },
+        {
+          "name": "can find the largest product of 2",
+          "status": "pass"
+        },
+        {
+          "name": "can find the largest product of 3 with numbers in order",
+          "status": "pass"
+        },
+        {
+          "name": "can find the largest product of 3",
+          "status": "pass"
+        },
+        {
+          "name": "can find the largest product of 5 with numbers in order",
+          "status": "pass"
+        },
+        {
+          "name": "can get the largest product of a big number",
+          "status": "pass"
+        },
+        {
+          "name": "reports zero if the only digits are zero",
+          "status": "pass"
+        },
+        {
+          "name": "reports zero if all spans include zero",
+          "status": "pass"
+        },
+        {
+          "name": "rejects span longer than string length",
+          "status": "pass"
+        },
+        {
+          "name": "reports 1 for empty string and empty product (0 span)",
+          "status": "fail"
+        },
+        {
+          "name": "reports 1 for nonempty string and empty product (0 span)",
+          "status": "fail"
+        },
+        {
+          "name": "rejects empty string and nonzero span",
+          "status": "pass"
+        },
+        {
+          "name": "rejects invalid character in digits",
+          "status": "pass"
+        },
+        {
+          "name": "rejects negative span",
+          "status": "pass"
+        }
+      ],
+      "failed": [
+        {
+          "name": "reports 1 for empty string and empty product (0 span)",
+          "message": "Result for \"digits= and span=0\" is <result=NULL and error=NULL> but should be <result=1 and error=\"NULL\">"
+        },
+        {
+          "name": "reports 1 for nonempty string and empty product (0 span)",
+          "message": "Result for \"digits=123 and span=0\" is <result=NULL and error=NULL> but should be <result=1 and error=\"NULL\">"
+        }
+      ],
+      "enabled_in_tests_toml": 15,
+      "exit": 1
+    }
+  },
+  {
+    "scenario": "learner stub is still unsolved",
+    "checks": {
+      "exit status": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true
+    },
+    "ok": true,
+    "args": [
+      "--reference",
+      "exercises/practice/largest-series-product/largest-series-product.sql"
+    ],
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "runner_summary": {
+      "slug": "largest-series-product",
+      "executed": 15,
+      "passed": 0,
+      "cases": [
+        {
+          "name": "finds the largest product if span equals length",
+          "status": "fail"
+        },
+        {
+          "name": "can find the largest product of 2 with numbers in order",
+          "status": "fail"
+        },
+        {
+          "name": "can find the largest product of 2",
+          "status": "fail"
+        },
+        {
+          "name": "can find the largest product of 3 with numbers in order",
+          "status": "fail"
+        },
+        {
+          "name": "can find the largest product of 3",
+          "status": "fail"
+        },
+        {
+          "name": "can find the largest product of 5 with numbers in order",
+          "status": "fail"
+        },
+        {
+          "name": "can get the largest product of a big number",
+          "status": "fail"
+        },
+        {
+          "name": "reports zero if the only digits are zero",
+          "status": "fail"
+        },
+        {
+          "name": "reports zero if all spans include zero",
+          "status": "fail"
+        },
+        {
+          "name": "rejects span longer than string length",
+          "status": "fail"
+        },
+        {
+          "name": "reports 1 for empty string and empty product (0 span)",
+          "status": "fail"
+        },
+        {
+          "name": "reports 1 for nonempty string and empty product (0 span)",
+          "status": "fail"
+        },
+        {
+          "name": "rejects empty string and nonzero span",
+          "status": "fail"
+        },
+        {
+          "name": "rejects invalid character in digits",
+          "status": "fail"
+        },
+        {
+          "name": "rejects negative span",
+          "status": "fail"
+        }
+      ],
+      "failed": [
+        {
+          "name": "finds the largest product if span equals length",
+          "message": "Result for \"digits=29 and span=2\" is <result=NULL and error=NULL> but should be <result=18 and error=\"NULL\">"
+        },
+        {
+          "name": "can find the largest product of 2 with numbers in order",
+          "message": "Result for \"digits=0123456789 and span=2\" is <result=NULL and error=NULL> but should be <result=72 and error=\"NULL\">"
+        },
+        {
+          "name": "can find the largest product of 2",
+          "message": "Result for \"digits=576802143 and span=2\" is <result=NULL and error=NULL> but should be <result=48 and error=\"NULL\">"
+        },
+        {
+          "name": "can find the largest product of 3 with numbers in order",
+          "message": "Result for \"digits=0123456789 and span=3\" is <result=NULL and error=NULL> but should be <result=504 and error=\"NULL\">"
+        },
+        {
+          "name": "can find the largest product of 3",
+          "message": "Result for \"digits=1027839564 and span=3\" is <result=NULL and error=NULL> but should be <result=270 and error=\"NULL\">"
+        },
+        {
+          "name": "can find the largest product of 5 with numbers in order",
+          "message": "Result for \"digits=0123456789 and span=5\" is <result=NULL and error=NULL> but should be <result=15120 and error=\"NULL\">"
+        },
+        {
+          "name": "can get the largest product of a big number",
+          "message": "Result for \"digits=73167176531330624919225119674426574742355349194934 and span=6\" is <result=NULL and error=NULL> but should be <result=23520 and error=\"NULL\">"
+        },
+        {
+          "name": "reports zero if the only digits are zero",
+          "message": "Result for \"digits=0000 and span=2\" is <result=NULL and error=NULL> but should be <result=0 and error=\"NULL\">"
+        },
+        {
+          "name": "reports zero if all spans include zero",
+          "message": "Result for \"digits=99099 and span=3\" is <result=NULL and error=NULL> but should be <result=0 and error=\"NULL\">"
+        },
+        {
+          "name": "rejects span longer than string length",
+          "message": "Result for \"digits=123 and span=4\" is <result=NULL and error=NULL> but should be <result=NULL and error=\"span must not exceed string length\">"
+        },
+        {
+          "name": "reports 1 for empty string and empty product (0 span)",
+          "message": "Result for \"digits= and span=0\" is <result=NULL and error=NULL> but should be <result=1 and error=\"NULL\">"
+        },
+        {
+          "name": "reports 1 for nonempty string and empty product (0 span)",
+          "message": "Result for \"digits=123 and span=0\" is <result=NULL and error=NULL> but should be <result=1 and error=\"NULL\">"
+        },
+        {
+          "name": "rejects empty string and nonzero span",
+          "message": "Result for \"digits= and span=1\" is <result=NULL and error=NULL> but should be <result=NULL and error=\"span must not exceed string length\">"
+        },
+        {
+          "name": "rejects invalid character in digits",
+          "message": "Result for \"digits=1234a5 and span=2\" is <result=NULL and error=NULL> but should be <result=NULL and error=\"digits input must only contain digits\">"
+        },
+        {
+          "name": "rejects negative span",
+          "message": "Result for \"digits=12345 and span=-1\" is <result=NULL and error=NULL> but should be <result=NULL and error=\"span must not be negative\">"
+        }
+      ],
+      "enabled_in_tests_toml": 15,
+      "exit": 1
+    }
+  },
+  {
+    "scenario": "empty test selection",
+    "checks": {
+      "exit status": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true
+    },
+    "ok": true,
+    "args": [
+      "--only"
+    ],
+    "expected_exit": 2,
+    "actual_exit": 2,
+    "runner_summary": {
+      "slug": "largest-series-product",
+      "executed": 0,
+      "passed": 0,
+      "cases": [],
+      "failed": [],
+      "enabled_in_tests_toml": 15,
+      "exit": 2
+    }
+  }
+]

@@ -1,0 +1,75 @@
+{
+  "task": "R08-T033",
+  "exercise": "exercises/practice/flatten-array",
+  "tool_versions": {
+    "python3": "Python 3.9.6",
+    "sqlite3": "3.54.0 2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2be5373aapl (64-bit)",
+    "jq": "jq-1.7.1-apple"
+  },
+  "inputs": {
+    "config_files": {
+      "solution": [
+        "flatten-array.sql"
+      ],
+      "test": [
+        "flatten-array_test.sql"
+      ],
+      "example": [
+        ".meta/example.sql"
+      ]
+    },
+    "tests_toml_enabled_count": 11,
+    "command": "sqlite3 -bail < flatten-array_test.sql",
+    "mutant_change": "Removed 'AND j.value NOTNULL' from WHERE clause in .meta/example.sql",
+    "rejecting_case": {
+      "uuid": "0705a8e5-dc86-4cec-8909-150c5e54fa9c",
+      "description": "null values are omitted from the final result",
+      "input_array": "[1,2,null]",
+      "expected": "[1,2]"
+    }
+  },
+  "original_reference_run": {
+    "expected": {
+      "returncode": 0,
+      "executed_count": 11,
+      "all_status": "pass"
+    },
+    "actual": {
+      "returncode": 0,
+      "executed_count": 11,
+      "passed_count": 11,
+      "failed_count": 0,
+      "all_passed": true
+    },
+    "passed_expectation": true
+  },
+  "mutant_run": {
+    "expected": {
+      "returncode": 0,
+      "executed_count": 11,
+      "rejecting_case_status": "fail"
+    },
+    "actual": {
+      "returncode": 0,
+      "executed_count": 11,
+      "passed_count": 6,
+      "failed_count": 5,
+      "rejecting_case_status": "fail",
+      "rejecting_case_message": "Result for \"[1,2,null]\" is <[1,2,null]> but should be <[1,2]>",
+      "failed_descriptions": [
+        "null values are omitted from the final result",
+        "consecutive null values at the front of the array are omitted from the final result",
+        "consecutive null values in the middle of the array are omitted from the final result",
+        "6 level nested array with null values",
+        "all values in nested array are null"
+      ]
+    },
+    "passed_expectation": true
+  },
+  "learner_stub_unchanged": {
+    "path": "flatten-array.sql",
+    "sha256_before": "bcfba112578da1a187710559394c3cfd8537c25d51e5f7ad7ca83b41bb633c28",
+    "sha256_after": "bcfba112578da1a187710559394c3cfd8537c25d51e5f7ad7ca83b41bb633c28",
+    "unchanged": true
+  }
+}

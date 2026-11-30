@@ -1,0 +1,81 @@
+{
+  "task": "R08-T030",
+  "exercise": "exercises/practice/rna-transcription",
+  "tool_versions": {
+    "python3": "Python 3.9.6",
+    "sqlite3": "3.54.0 2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2be5373aapl (64-bit)",
+    "jq": "jq-1.7.1-apple"
+  },
+  "inputs": {
+    "config_files": {
+      "solution": [
+        "rna-transcription.sql"
+      ],
+      "test": [
+        "rna-transcription_test.sql"
+      ],
+      "example": [
+        ".meta/example.sql"
+      ],
+      "editor": [
+        "data.csv"
+      ]
+    },
+    "tests_toml_descriptions": [
+      "Empty RNA sequence",
+      "RNA complement of cytosine is guanine",
+      "RNA complement of guanine is cytosine",
+      "RNA complement of thymine is adenine",
+      "RNA complement of adenine is uracil",
+      "RNA complement"
+    ],
+    "command": "sqlite3 -bail < rna-transcription_test.sql"
+  },
+  "sqlite_test_run": {
+    "expected": {
+      "returncode": 0,
+      "min_tests": 1,
+      "expected_count": 6,
+      "all_status": "pass"
+    },
+    "actual": {
+      "returncode": 0,
+      "executed_count": 6,
+      "passed_count": 6,
+      "failed_count": 0,
+      "all_passed": true,
+      "tests": [
+        {
+          "name": "Empty RNA sequence",
+          "status": "pass"
+        },
+        {
+          "name": "RNA complement of cytosine is guanine",
+          "status": "pass"
+        },
+        {
+          "name": "RNA complement of guanine is cytosine",
+          "status": "pass"
+        },
+        {
+          "name": "RNA complement of thymine is adenine",
+          "status": "pass"
+        },
+        {
+          "name": "RNA complement of adenine is uracil",
+          "status": "pass"
+        },
+        {
+          "name": "RNA complement",
+          "status": "pass"
+        }
+      ]
+    }
+  },
+  "learner_stub_unchanged": {
+    "path": "rna-transcription.sql",
+    "sha256_before": "817d9bed7727ccfa04c8f4fbb8fe34ea1571b986282a1171313aafcf2d1e0a14",
+    "sha256_after": "817d9bed7727ccfa04c8f4fbb8fe34ea1571b986282a1171313aafcf2d1e0a14",
+    "unchanged": true
+  }
+}

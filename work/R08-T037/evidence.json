@@ -1,0 +1,268 @@
+{
+  "task": "R08-T037",
+  "exercise": "exercises/practice/house",
+  "files_from_config": {
+    "solution": "house.sql",
+    "test": "house_test.sql",
+    "example": ".meta/example.sql"
+  },
+  "enabled_cases": 14,
+  "executed_cases": 14,
+  "results": [
+    {
+      "description": "verse one - the house that jack built",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "verse two - the malt that lay",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "verse three - the rat that ate",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "verse four - the cat that killed",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "verse five - the dog that worried",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "verse six - the cow with the crumpled horn",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "verse seven - the maiden all forlorn",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "verse eight - the man all tattered and torn",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "verse nine - the priest all shaven and shorn",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "verse 10 - the rooster that crowed in the morn",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "verse 11 - the farmer sowing his corn",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "verse 12 - the horse and the hound and the horn",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "multiple verses",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "full rhyme",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    }
+  ],
+  "harness_controls": {
+    "non_zero_child_exit": "sqlite3 exited with 1: Parse error near line 1 of ./house.sql: no such table: table_that_does_not_exist",
+    "zero_test_run": "zero test cases were executed",
+    "unsolved_stub": "14 case(s) failed: verse one - the house that jack built: Result for \"start_verse=1, end_verse=1\" is <NULL> but should be <This is the house that Jack built.>; verse two - the malt that lay: Result for \"start_verse=2, end_verse=2\" is <NULL> but should be <This is the malt that lay in the house that Jack built.>; verse three - the rat that ate: Result for \"start_verse=3, end_verse=3\" is <NULL> but should be <This is the rat that ate the malt that lay in the house that Jack built.>; verse four - the cat that killed: Result for \"start_verse=4, end_verse=4\" is <NULL> but should be <This is the cat that killed the rat that ate the malt that lay in the house that Jack built.>; verse five - the dog that worried: Result for \"start_verse=5, end_verse=5\" is <NULL> but should be <This is the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.>",
+    "unsolved_stub_passing_cases": 0
+  },
+  "hint_examples": [
+    {
+      "sql": "CREATE TABLE lines (idx INTEGER, line TEXT);\nINSERT INTO lines VALUES (2, 'the malt'), (1, 'the house');\nSELECT GROUP_CONCAT(line, ' / ') FROM lines;",
+      "expected": "the malt / the house",
+      "actual": "the malt / the house"
+    },
+    {
+      "sql": "CREATE TABLE lines (idx INTEGER, line TEXT);\nINSERT INTO lines VALUES (2, 'the malt'), (1, 'the house');\nSELECT GROUP_CONCAT(line, ' / ' ORDER BY idx) FROM lines;",
+      "expected": "the house / the malt",
+      "actual": "the house / the malt"
+    }
+  ],
+  "reference_with_verses_stored_in_reverse": {
+    "failing_cases": [
+      "multiple verses",
+      "full rhyme"
+    ],
+    "results": [
+      {
+        "description": "verse one - the house that jack built",
+        "status": "pass",
+        "message": null,
+        "output": null,
+        "test_code": null,
+        "task_id": null
+      },
+      {
+        "description": "verse two - the malt that lay",
+        "status": "pass",
+        "message": null,
+        "output": null,
+        "test_code": null,
+        "task_id": null
+      },
+      {
+        "description": "verse three - the rat that ate",
+        "status": "pass",
+        "message": null,
+        "output": null,
+        "test_code": null,
+        "task_id": null
+      },
+      {
+        "description": "verse four - the cat that killed",
+        "status": "pass",
+        "message": null,
+        "output": null,
+        "test_code": null,
+        "task_id": null
+      },
+      {
+        "description": "verse five - the dog that worried",
+        "status": "pass",
+        "message": null,
+        "output": null,
+        "test_code": null,
+        "task_id": null
+      },
+      {
+        "description": "verse six - the cow with the crumpled horn",
+        "status": "pass",
+        "message": null,
+        "output": null,
+        "test_code": null,
+        "task_id": null
+      },
+      {
+        "description": "verse seven - the maiden all forlorn",
+        "status": "pass",
+        "message": null,
+        "output": null,
+        "test_code": null,
+        "task_id": null
+      },
+      {
+        "description": "verse eight - the man all tattered and torn",
+        "status": "pass",
+        "message": null,
+        "output": null,
+        "test_code": null,
+        "task_id": null
+      },
+      {
+        "description": "verse nine - the priest all shaven and shorn",
+        "status": "pass",
+        "message": null,
+        "output": null,
+        "test_code": null,
+        "task_id": null
+      },
+      {
+        "description": "verse 10 - the rooster that crowed in the morn",
+        "status": "pass",
+        "message": null,
+        "output": null,
+        "test_code": null,
+        "task_id": null
+      },
+      {
+        "description": "verse 11 - the farmer sowing his corn",
+        "status": "pass",
+        "message": null,
+        "output": null,
+        "test_code": null,
+        "task_id": null
+      },
+      {
+        "description": "verse 12 - the horse and the hound and the horn",
+        "status": "pass",
+        "message": null,
+        "output": null,
+        "test_code": null,
+        "task_id": null
+      },
+      {
+        "description": "multiple verses",
+        "status": "fail",
+        "message": "Result for \"start_verse=4, end_verse=8\" is <This is the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.\nThis is the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.\nThis is the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.\nThis is the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.\nThis is the cat that killed the rat that ate the malt that lay in the house that Jack built.> but should be <This is the cat that killed the rat that ate the malt that lay in the house that Jack built.\nThis is the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.\nThis is the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.\nThis is the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.\nThis is the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.>",
+        "output": null,
+        "test_code": null,
+        "task_id": null
+      },
+      {
+        "description": "full rhyme",
+        "status": "fail",
+        "message": "Result for \"start_verse=1, end_verse=12\" is <This is the horse and the hound and the horn that belonged to the farmer sowing his corn that kept the rooster that crowed in the morn that woke the priest all shaven and shorn that married the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.\nThis is the farmer sowing his corn that kept the rooster that crowed in the morn that woke the priest all shaven and shorn that married the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.\nThis is the rooster that crowed in the morn that woke the priest all shaven and shorn that married the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.\nThis is the priest all shaven and shorn that married the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.\nThis is the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.\nThis is the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.\nThis is the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.\nThis is the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.\nThis is the cat that killed the rat that ate the malt that lay in the house that Jack built.\nThis is the rat that ate the malt that lay in the house that Jack built.\nThis is the malt that lay in the house that Jack built.\nThis is the house that Jack built.> but should be <This is the house that Jack built.\nThis is the malt that lay in the house that Jack built.\nThis is the rat that ate the malt that lay in the house that Jack built.\nThis is the cat that killed the rat that ate the malt that lay in the house that Jack built.\nThis is the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.\nThis is the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.\nThis is the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.\nThis is the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.\nThis is the priest all shaven and shorn that married the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.\nThis is the rooster that crowed in the morn that woke the priest all shaven and shorn that married the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.\nThis is the farmer sowing his corn that kept the rooster that crowed in the morn that woke the priest all shaven and shorn that married the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.\nThis is the horse and the hound and the horn that belonged to the farmer sowing his corn that kept the rooster that crowed in the morn that woke the priest all shaven and shorn that married the man all tattered and torn that kissed the maiden all forlorn that milked the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.>",
+        "output": null,
+        "test_code": null,
+        "task_id": null
+      }
+    ]
+  },
+  "tools": {
+    "sqlite3": "3.53.4 2026-07-24 19:02:57 bf7c7f30031888f4e796e429ab3978879485813aaca6f641c7b33e4e09459bcc (64-bit)",
+    "python": "3.14.10",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O"
+  }
+}

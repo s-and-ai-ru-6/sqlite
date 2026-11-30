@@ -1,0 +1,87 @@
+{
+  "task": "R08-T029",
+  "exercise": "exercises/practice/tournament",
+  "tool_versions": {
+    "python3": "Python 3.9.6",
+    "sqlite3": "3.54.0 2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2be5373aapl (64-bit)",
+    "jq": "jq-1.7.1-apple"
+  },
+  "inputs": {
+    "config_files": {
+      "solution": [
+        "tournament.sql"
+      ],
+      "test": [
+        "tournament_test.sql"
+      ],
+      "example": [
+        ".meta/example.sql"
+      ]
+    },
+    "tests_toml_count": 12,
+    "command": "sqlite3 -bail < tournament_test.sql"
+  },
+  "runs": {
+    "real_reference": {
+      "expected": {
+        "exit_code": 0,
+        "executed_count": 12,
+        "all_pass": true
+      },
+      "actual": {
+        "exit_code": 0,
+        "executed_count": 12,
+        "passed_count": 12,
+        "failed_count": 0,
+        "stub_sha256_before": "c18c2722e391e1227dd401f35039eb30c362bf94789d9a2f5d402a8f3cfdd037",
+        "stub_sha256_after": "c18c2722e391e1227dd401f35039eb30c362bf94789d9a2f5d402a8f3cfdd037",
+        "hashes_identical": true,
+        "temp_dir_cleaned": true
+      },
+      "passed_expectation": true
+    },
+    "deliberately_failing_reference": {
+      "expected": {
+        "exit_code_nonzero": true,
+        "failed_count_gt_0": true
+      },
+      "actual": {
+        "exit_code": 1,
+        "executed_count": 12,
+        "passed_count": 0,
+        "failed_count": 12,
+        "error": "12 of 12 test(s) failed",
+        "stub_sha256_before": "c18c2722e391e1227dd401f35039eb30c362bf94789d9a2f5d402a8f3cfdd037",
+        "stub_sha256_after": "c18c2722e391e1227dd401f35039eb30c362bf94789d9a2f5d402a8f3cfdd037",
+        "hashes_identical": true,
+        "temp_dir_cleaned": true
+      },
+      "passed_expectation": true
+    },
+    "empty_test_selection": {
+      "expected": {
+        "exit_code_nonzero": true,
+        "executed_count": 0
+      },
+      "actual": {
+        "exit_code": 1,
+        "executed_count": 0,
+        "error": "Zero tests executed in output.json (empty output)",
+        "stub_sha256_before": "c18c2722e391e1227dd401f35039eb30c362bf94789d9a2f5d402a8f3cfdd037",
+        "stub_sha256_after": "c18c2722e391e1227dd401f35039eb30c362bf94789d9a2f5d402a8f3cfdd037",
+        "hashes_identical": true,
+        "temp_dir_cleaned": true
+      },
+      "passed_expectation": true
+    },
+    "runner_cli": {
+      "expected": {
+        "exit_code": 0
+      },
+      "actual": {
+        "exit_code": 0
+      },
+      "passed_expectation": true
+    }
+  }
+}

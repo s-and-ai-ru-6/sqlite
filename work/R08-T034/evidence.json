@@ -1,0 +1,468 @@
+{
+  "task": "R08-T034",
+  "exercise": "exercises/practice/pig-latin",
+  "files_from_config": {
+    "solution": "pig-latin.sql",
+    "test": "pig-latin_test.sql",
+    "example": ".meta/example.sql"
+  },
+  "enabled_cases": 23,
+  "executed_cases": 23,
+  "results": [
+    {
+      "description": "word beginning with a",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "word beginning with e",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "word beginning with i",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "word beginning with o",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "word beginning with u",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "word beginning with a vowel and followed by a qu",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "word beginning with p",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "word beginning with k",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "word beginning with x",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "word beginning with q without a following u",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "word beginning with consonant and vowel containing qu",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "word beginning with ch",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "word beginning with qu",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "word beginning with qu and a preceding consonant",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "word beginning with th",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "word beginning with thr",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "word beginning with sch",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "word beginning with yt",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "word beginning with xr",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "y is treated like a consonant at the beginning of a word",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "y is treated like a vowel at the end of a consonant cluster",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "y as second letter in two letter word",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "a whole phrase",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    }
+  ],
+  "harness_controls": {
+    "non_zero_child_exit": "sqlite3 exited with 1: Parse error near line 1 of ./pig-latin.sql: no such table: table_that_does_not_exist",
+    "zero_test_run": "zero test cases were executed",
+    "unsolved_stub": "23 case(s) failed: word beginning with a: Result for \"apple\" is <NULL> but should be <appleay>; word beginning with e: Result for \"ear\" is <NULL> but should be <earay>; word beginning with i: Result for \"igloo\" is <NULL> but should be <iglooay>; word beginning with o: Result for \"object\" is <NULL> but should be <objectay>; word beginning with u: Result for \"under\" is <NULL> but should be <underay>",
+    "unsolved_stub_passing_cases": 0
+  },
+  "before_after": [
+    {
+      "input": "apple",
+      "expected": "appleay",
+      "before": "appleay",
+      "after": "appleay"
+    },
+    {
+      "input": "ear",
+      "expected": "earay",
+      "before": "earay",
+      "after": "earay"
+    },
+    {
+      "input": "igloo",
+      "expected": "iglooay",
+      "before": "iglooay",
+      "after": "iglooay"
+    },
+    {
+      "input": "object",
+      "expected": "objectay",
+      "before": "objectay",
+      "after": "objectay"
+    },
+    {
+      "input": "under",
+      "expected": "underay",
+      "before": "underay",
+      "after": "underay"
+    },
+    {
+      "input": "equal",
+      "expected": "equalay",
+      "before": "equalay",
+      "after": "equalay"
+    },
+    {
+      "input": "pig",
+      "expected": "igpay",
+      "before": "igpay",
+      "after": "igpay"
+    },
+    {
+      "input": "koala",
+      "expected": "oalakay",
+      "before": "oalakay",
+      "after": "oalakay"
+    },
+    {
+      "input": "xenon",
+      "expected": "enonxay",
+      "before": "enonxay",
+      "after": "enonxay"
+    },
+    {
+      "input": "qat",
+      "expected": "atqay",
+      "before": "atqay",
+      "after": "atqay"
+    },
+    {
+      "input": "liquid",
+      "expected": "iquidlay",
+      "before": "iquidlay",
+      "after": "iquidlay"
+    },
+    {
+      "input": "chair",
+      "expected": "airchay",
+      "before": "airchay",
+      "after": "airchay"
+    },
+    {
+      "input": "queen",
+      "expected": "eenquay",
+      "before": "eenquay",
+      "after": "eenquay"
+    },
+    {
+      "input": "square",
+      "expected": "aresquay",
+      "before": "aresquay",
+      "after": "aresquay"
+    },
+    {
+      "input": "therapy",
+      "expected": "erapythay",
+      "before": "erapythay",
+      "after": "erapythay"
+    },
+    {
+      "input": "thrush",
+      "expected": "ushthray",
+      "before": "ushthray",
+      "after": "ushthray"
+    },
+    {
+      "input": "school",
+      "expected": "oolschay",
+      "before": "oolschay",
+      "after": "oolschay"
+    },
+    {
+      "input": "yttria",
+      "expected": "yttriaay",
+      "before": "yttriaay",
+      "after": "yttriaay"
+    },
+    {
+      "input": "xray",
+      "expected": "xrayay",
+      "before": "xrayay",
+      "after": "xrayay"
+    },
+    {
+      "input": "yellow",
+      "expected": "ellowyay",
+      "before": "ellowyay",
+      "after": "ellowyay"
+    },
+    {
+      "input": "rhythm",
+      "expected": "ythmrhay",
+      "before": "ythmrhay",
+      "after": "ythmrhay"
+    },
+    {
+      "input": "my",
+      "expected": "ymay",
+      "before": "ymay",
+      "after": "ymay"
+    },
+    {
+      "input": "why do squids enjoy xrays",
+      "expected": "ywhay oday idssquay enjoyay xraysay",
+      "before": "ywhay oday idssquay enjoyay xraysay",
+      "after": "ywhay oday idssquay enjoyay xraysay"
+    },
+    {
+      "input": "psst",
+      "expected": null,
+      "before": "psstay",
+      "after": "psstay"
+    },
+    {
+      "input": "ylang",
+      "expected": null,
+      "before": "angylay",
+      "after": "angylay"
+    },
+    {
+      "input": "yes",
+      "expected": null,
+      "before": "esyay",
+      "after": "esyay"
+    },
+    {
+      "input": "strengths",
+      "expected": null,
+      "before": "engthsstray",
+      "after": "engthsstray"
+    },
+    {
+      "input": "schmaltz",
+      "expected": null,
+      "before": "altzschmay",
+      "after": "altzschmay"
+    },
+    {
+      "input": "spry",
+      "expected": null,
+      "before": "yspray",
+      "after": "yspray"
+    },
+    {
+      "input": "quiet",
+      "expected": null,
+      "before": "ietquay",
+      "after": "ietquay"
+    },
+    {
+      "input": "squeal",
+      "expected": null,
+      "before": "ealsquay",
+      "after": "ealsquay"
+    },
+    {
+      "input": "aquarium",
+      "expected": null,
+      "before": "aquariumay",
+      "after": "aquariumay"
+    },
+    {
+      "input": "xenophobia",
+      "expected": null,
+      "before": "enophobiaxay",
+      "after": "enophobiaxay"
+    },
+    {
+      "input": "ytterbium",
+      "expected": null,
+      "before": "ytterbiumay",
+      "after": "ytterbiumay"
+    },
+    {
+      "input": "rhythms",
+      "expected": null,
+      "before": "ythmsrhay",
+      "after": "ythmsrhay"
+    },
+    {
+      "input": "crwth",
+      "expected": null,
+      "before": "crwthay",
+      "after": "crwthay"
+    },
+    {
+      "input": "bcd",
+      "expected": null,
+      "before": "bcday",
+      "after": "bcday"
+    },
+    {
+      "input": "a",
+      "expected": null,
+      "before": "aay",
+      "after": "aay"
+    },
+    {
+      "input": "y",
+      "expected": null,
+      "before": "yay",
+      "after": "yay"
+    },
+    {
+      "input": "thy",
+      "expected": null,
+      "before": "ythay",
+      "after": "ythay"
+    },
+    {
+      "input": "queue",
+      "expected": null,
+      "before": "euequay",
+      "after": "euequay"
+    },
+    {
+      "input": "bob",
+      "expected": null,
+      "before": "obbay",
+      "after": "obbay"
+    },
+    {
+      "input": "tsktsk",
+      "expected": null,
+      "before": "tsktskay",
+      "after": "tsktskay"
+    }
+  ],
+  "tools": {
+    "sqlite3": "3.53.4 2026-07-24 19:02:57 bf7c7f30031888f4e796e429ab3978879485813aaca6f641c7b33e4e09459bcc (64-bit)",
+    "python": "3.14.10",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O"
+  }
+}

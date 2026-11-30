@@ -1,0 +1,27 @@
+R08-T053 evidence
+
+Tool versions:
+- SQLite: 3.54.0
+- Python: 3.12.16
+- jq: 1.7.1
+
+Original reference:
+- Exercise: exercises/practice/robot-simulator
+- Solution copy: replaced only in a temporary copy
+- Test entries: 18
+- Original reference passes: 18/18
+- sqlite3 exit status: 0
+- Result: PASS
+
+Deliberate mutant:
+- Mutated temporary row: ('north', 0, 'y', 1) -> ('north', 0, 'y', 2)
+- Diagnostic input: {"position":{"x":0,"y":0},"direction":"north","instructions":"A"}
+- Contract expected: {"position":{"x":0,"y":1},"direction":"north"}
+- Rejecting existing test: f0dc2388-cddc-4f83-9bed-bcf46b8fc7b8 / facing north increments Y
+- Mutant passes: 14/18
+- Target status: fail
+- Result: PASS
+
+Safety:
+- The learner solution and maintained reference were not changed.
+- The mutation existed only in temporary scratch copies.

@@ -15,24 +15,16 @@ SET
         SELECT
           (
             WITH
-              remove_vowels (word, no_vowel) AS (
+              -- Rule 2 moves the leading run of consonants, so the only state it
+              -- needs is the length of that run. LTRIM with a character set strips
+              -- exactly that run; `y` is in the set because a leading `y` is a
+              -- consonant (`yellow` -> `ellowyay`). Rules 1, 3 and 4 are tested
+              -- first, so this length is only used when none of them applies.
+              -- One row per word: the value depends on `word` alone.
+              split_word (word, consonant_run) AS (
                 SELECT
                   word,
-                  REPLACE(
-                    REPLACE(
-                      REPLACE(
-                        REPLACE(REPLACE(word, 'a', CHAR(10)), 'e', CHAR(10)),
-                        'i',
-                        CHAR(10)
-                      ),
-                      'o',
-                      CHAR(10)
-                    ),
-                    'u',
-                    CHAR(10)
-                  )
-                FROM
-                  "pig-latin"
+                  LENGTH(word) - LENGTH(LTRIM(word, 'bcdfghjklmnpqrstvwxyz'))
               )
             SELECT
               CASE
@@ -49,12 +41,12 @@ SET
                 )
                 WHEN GLOB('[bcdfghjklmnpqrstvwxyz]*', word) THEN PRINTF(
                   '%s%say',
-                  SUBSTR(word, INSTR(no_vowel, CHAR(10))),
-                  SUBSTR(word, 1, INSTR(no_vowel, CHAR(10)) - 1)
+                  SUBSTR(word, consonant_run + 1),
+                  SUBSTR(word, 1, consonant_run)
                 )
               END
             FROM
-              remove_vowels
+              split_word
           ) AS word
         FROM
           words

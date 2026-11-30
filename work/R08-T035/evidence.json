@@ -1,0 +1,286 @@
+{
+  "task": "R08-T035",
+  "exercise": "exercises/practice/isbn-verifier",
+  "files_from_config": {
+    "solution": "isbn-verifier.sql",
+    "test": "isbn-verifier_test.sql",
+    "example": ".meta/example.sql"
+  },
+  "enabled_cases": 21,
+  "executed_cases": 21,
+  "results": [
+    {
+      "description": "valid isbn",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "invalid isbn check digit",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "valid isbn with a check digit of 10",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "check digit is a character other than X",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "invalid check digit in isbn is not treated as zero",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "invalid character in isbn is not treated as zero",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "X is only valid as a check digit",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "only one check digit is allowed",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "X is not substituted by the value 10",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "valid isbn without separating dashes",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "isbn without separating dashes and X as check digit",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "isbn without check digit and dashes",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "too long isbn and no dashes",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "too short isbn",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "isbn without check digit",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "check digit of X should not be used for 0",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "empty isbn",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "input is 9 characters",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "invalid characters are not ignored after checking length",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "invalid characters are not ignored before checking length",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    },
+    {
+      "description": "input is too long but contains a valid isbn",
+      "status": "pass",
+      "message": null,
+      "output": null,
+      "test_code": null,
+      "task_id": null
+    }
+  ],
+  "harness_controls": {
+    "non_zero_child_exit": "sqlite3 exited with 1: Parse error near line 1 of ./isbn-verifier.sql: no such table: table_that_does_not_exist",
+    "zero_test_run": "zero test cases were executed",
+    "unsolved_stub": "21 case(s) failed: valid isbn: Result for \"3-598-21508-8\" is <NULL> but should be <1>; invalid isbn check digit: Result for \"3-598-21508-9\" is <NULL> but should be <0>; valid isbn with a check digit of 10: Result for \"3-598-21507-X\" is <NULL> but should be <1>; check digit is a character other than X: Result for \"3-598-21507-A\" is <NULL> but should be <0>; invalid check digit in isbn is not treated as zero: Result for \"4-598-21507-B\" is <NULL> but should be <0>",
+    "unsolved_stub_passing_cases": 0
+  },
+  "input_size_definition": "number of rows (ISBN strings) in the isbn-verifier table; each valid ISBN has exactly 10 symbols plus at most 3 dashes",
+  "per_row_operations": {
+    "valid, dashed": {
+      "isbn": "3-598-21508-8",
+      "glob_update_steps": 17,
+      "checksum_update_steps": 127
+    },
+    "valid, no dashes": {
+      "isbn": "3598215088",
+      "glob_update_steps": 17,
+      "checksum_update_steps": 127
+    },
+    "valid, X check digit": {
+      "isbn": "3-598-21507-X",
+      "glob_update_steps": 17,
+      "checksum_update_steps": 126
+    },
+    "wrong check digit": {
+      "isbn": "3-598-21508-9",
+      "glob_update_steps": 17,
+      "checksum_update_steps": 128
+    },
+    "rejected by GLOB (bad character)": {
+      "isbn": "3-598-P1581-X",
+      "glob_update_steps": 23,
+      "checksum_update_steps": 67
+    },
+    "rejected by GLOB (too short)": {
+      "isbn": "00",
+      "glob_update_steps": 23,
+      "checksum_update_steps": 67
+    }
+  },
+  "scaling": [
+    {
+      "rows": 1000,
+      "repetitions": 5,
+      "vm_steps": [
+        5012,
+        62970
+      ],
+      "vm_steps_per_row": 67.982,
+      "median_update_seconds": 0.002442,
+      "median_wall_seconds": 0.011413,
+      "median_outside_updates_seconds": 0.008971,
+      "update_samples": [
+        0.00232,
+        0.002497,
+        0.00226,
+        0.002442,
+        0.002559
+      ]
+    },
+    {
+      "rows": 10000,
+      "repetitions": 5,
+      "vm_steps": [
+        50012,
+        629128
+      ],
+      "vm_steps_per_row": 67.914,
+      "median_update_seconds": 0.022971,
+      "median_wall_seconds": 0.043747,
+      "median_outside_updates_seconds": 0.020776,
+      "update_samples": [
+        0.022358,
+        0.022,
+        0.024762,
+        0.025502,
+        0.022971
+      ]
+    },
+    {
+      "rows": 100000,
+      "repetitions": 5,
+      "vm_steps": [
+        500012,
+        6290936
+      ],
+      "vm_steps_per_row": 67.90948,
+      "median_update_seconds": 0.224887,
+      "median_wall_seconds": 0.357549,
+      "median_outside_updates_seconds": 0.132662,
+      "update_samples": [
+        0.217847,
+        0.224887,
+        0.222186,
+        0.247424,
+        0.23827
+      ]
+    }
+  ],
+  "median_process_startup_seconds": 0.006907,
+  "generator_seed": 35,
+  "tools": {
+    "sqlite3": "3.53.4 2026-07-24 19:02:57 bf7c7f30031888f4e796e429ab3978879485813aaca6f641c7b33e4e09459bcc (64-bit)",
+    "python": "3.14.10",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O"
+  }
+}

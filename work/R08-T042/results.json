@@ -1,0 +1,426 @@
+[
+  {
+    "scenario": "regeneration is reproducible and matches the committed files",
+    "args": [
+      "regen"
+    ],
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "checks": {
+      "exit status": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true,
+      "no regeneration differences": true
+    },
+    "tool_summary": {
+      "slug": "acronym",
+      "regen": {
+        "generated_files": [
+          "create_test_table.sql",
+          "data.csv"
+        ],
+        "expected_cases": 9,
+        "timestamp_lines_ignored": 0,
+        "problems": []
+      },
+      "exit": 0
+    },
+    "ok": true
+  },
+  {
+    "scenario": "reference passes all enabled cases",
+    "args": [
+      "test"
+    ],
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "checks": {
+      "exit status": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true,
+      "case count is 9": true
+    },
+    "tool_summary": {
+      "slug": "acronym",
+      "test": {
+        "executed": 9,
+        "cases": [
+          {
+            "description": "basic",
+            "status": "pass"
+          },
+          {
+            "description": "lowercase words",
+            "status": "pass"
+          },
+          {
+            "description": "punctuation",
+            "status": "pass"
+          },
+          {
+            "description": "all caps word",
+            "status": "pass"
+          },
+          {
+            "description": "punctuation without whitespace",
+            "status": "pass"
+          },
+          {
+            "description": "very long abbreviation",
+            "status": "pass"
+          },
+          {
+            "description": "consecutive delimiters",
+            "status": "pass"
+          },
+          {
+            "description": "apostrophes",
+            "status": "pass"
+          },
+          {
+            "description": "underscore emphasis",
+            "status": "pass"
+          }
+        ],
+        "failed": []
+      },
+      "exit": 0
+    },
+    "ok": true
+  },
+  {
+    "scenario": "full run (regen + reference)",
+    "args": [
+      "all"
+    ],
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "checks": {
+      "exit status": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true,
+      "case count is 9": true,
+      "no regeneration differences": true
+    },
+    "tool_summary": {
+      "slug": "acronym",
+      "regen": {
+        "generated_files": [
+          "create_test_table.sql",
+          "data.csv"
+        ],
+        "expected_cases": 9,
+        "timestamp_lines_ignored": 0,
+        "problems": []
+      },
+      "test": {
+        "executed": 9,
+        "cases": [
+          {
+            "description": "basic",
+            "status": "pass"
+          },
+          {
+            "description": "lowercase words",
+            "status": "pass"
+          },
+          {
+            "description": "punctuation",
+            "status": "pass"
+          },
+          {
+            "description": "all caps word",
+            "status": "pass"
+          },
+          {
+            "description": "punctuation without whitespace",
+            "status": "pass"
+          },
+          {
+            "description": "very long abbreviation",
+            "status": "pass"
+          },
+          {
+            "description": "consecutive delimiters",
+            "status": "pass"
+          },
+          {
+            "description": "apostrophes",
+            "status": "pass"
+          },
+          {
+            "description": "underscore emphasis",
+            "status": "pass"
+          }
+        ],
+        "failed": []
+      },
+      "exit": 0
+    },
+    "ok": true
+  },
+  {
+    "scenario": "learner stub is still unsolved",
+    "args": [
+      "test",
+      "--reference",
+      "exercises/practice/acronym/acronym.sql"
+    ],
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "checks": {
+      "exit status": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true
+    },
+    "tool_summary": {
+      "slug": "acronym",
+      "test": {
+        "executed": 9,
+        "cases": [
+          {
+            "description": "basic",
+            "status": "fail"
+          },
+          {
+            "description": "lowercase words",
+            "status": "fail"
+          },
+          {
+            "description": "punctuation",
+            "status": "fail"
+          },
+          {
+            "description": "all caps word",
+            "status": "fail"
+          },
+          {
+            "description": "punctuation without whitespace",
+            "status": "fail"
+          },
+          {
+            "description": "very long abbreviation",
+            "status": "fail"
+          },
+          {
+            "description": "consecutive delimiters",
+            "status": "fail"
+          },
+          {
+            "description": "apostrophes",
+            "status": "fail"
+          },
+          {
+            "description": "underscore emphasis",
+            "status": "fail"
+          }
+        ],
+        "failed": [
+          {
+            "description": "basic",
+            "message": "Result for \"Portable Network Graphics\" is <> but should be <PNG>"
+          },
+          {
+            "description": "lowercase words",
+            "message": "Result for \"Ruby on Rails\" is <> but should be <ROR>"
+          },
+          {
+            "description": "punctuation",
+            "message": "Result for \"First In, First Out\" is <> but should be <FIFO>"
+          },
+          {
+            "description": "all caps word",
+            "message": "Result for \"GNU Image Manipulation Program\" is <> but should be <GIMP>"
+          },
+          {
+            "description": "punctuation without whitespace",
+            "message": "Result for \"Complementary metal-oxide semiconductor\" is <> but should be <CMOS>"
+          },
+          {
+            "description": "very long abbreviation",
+            "message": "Result for \"Rolling On The Floor Laughing So Hard That My Dogs Came Over And Licked Me\" is <> but should be <ROTFLSHTMDCOALM>"
+          },
+          {
+            "description": "consecutive delimiters",
+            "message": "Result for \"Something - I made up from thin air\" is <> but should be <SIMUFTA>"
+          },
+          {
+            "description": "apostrophes",
+            "message": "Result for \"Halley's Comet\" is <> but should be <HC>"
+          },
+          {
+            "description": "underscore emphasis",
+            "message": "Result for \"The Road _Not_ Taken\" is <> but should be <TRNT>"
+          }
+        ]
+      },
+      "exit": 1
+    },
+    "ok": true
+  },
+  {
+    "scenario": "mutant reference: '_' not treated as a separator",
+    "args": [
+      "test",
+      "--reference",
+      "work/R08-T042/inputs/no_underscore.sql"
+    ],
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "checks": {
+      "exit status": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true,
+      "'underscore emphasis' rejects the mutant": true
+    },
+    "tool_summary": {
+      "slug": "acronym",
+      "test": {
+        "executed": 9,
+        "cases": [
+          {
+            "description": "basic",
+            "status": "pass"
+          },
+          {
+            "description": "lowercase words",
+            "status": "pass"
+          },
+          {
+            "description": "punctuation",
+            "status": "pass"
+          },
+          {
+            "description": "all caps word",
+            "status": "pass"
+          },
+          {
+            "description": "punctuation without whitespace",
+            "status": "pass"
+          },
+          {
+            "description": "very long abbreviation",
+            "status": "pass"
+          },
+          {
+            "description": "consecutive delimiters",
+            "status": "pass"
+          },
+          {
+            "description": "apostrophes",
+            "status": "pass"
+          },
+          {
+            "description": "underscore emphasis",
+            "status": "fail"
+          }
+        ],
+        "failed": [
+          {
+            "description": "underscore emphasis",
+            "message": "Result for \"The Road _Not_ Taken\" is <TRT> but should be <TRNT>"
+          }
+        ]
+      },
+      "exit": 1
+    },
+    "ok": true
+  },
+  {
+    "scenario": "empty test selection",
+    "args": [
+      "test",
+      "--only"
+    ],
+    "expected_exit": 2,
+    "actual_exit": 2,
+    "checks": {
+      "exit status": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true
+    },
+    "tool_summary": {
+      "slug": "acronym",
+      "test": {
+        "executed": 0,
+        "cases": [],
+        "failed": []
+      },
+      "exit": 2
+    },
+    "ok": true
+  },
+  {
+    "scenario": "hand-edited generated file is detected",
+    "args": [
+      "regen",
+      "--source-dir",
+      "<tmp>/drifted/acronym"
+    ],
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "checks": {
+      "exit status": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true
+    },
+    "tool_summary": {
+      "slug": "acronym",
+      "regen": {
+        "generated_files": [
+          "create_test_table.sql",
+          "data.csv"
+        ],
+        "expected_cases": 9,
+        "timestamp_lines_ignored": 0,
+        "problems": [
+          "create_test_table.sql: committed file differs from generated\n--- committed\n+++ generated\n@@ -65,4 +65,10 @@\n     'apostrophes',\n     'Halley''s Comet',\n     'HC'\n+  ),\n+  (\n+    'adc12eab-ec2d-414f-b48c-66a4fc06cdef',\n+    'underscore emphasis',\n+    'The Road _Not_ Taken',\n+    'TRNT'\n   );"
+        ]
+      },
+      "exit": 1
+    },
+    "ok": true
+  },
+  {
+    "scenario": "generator failure is reported",
+    "args": [
+      "regen",
+      "--python",
+      "false"
+    ],
+    "expected_exit": 3,
+    "actual_exit": 3,
+    "checks": {
+      "exit status": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true
+    },
+    "tool_summary": {
+      "slug": "acronym",
+      "exit": 3,
+      "error": "generator exited with 1:\n"
+    },
+    "ok": true
+  },
+  {
+    "scenario": "invalid SQL is reported",
+    "args": [
+      "test",
+      "--reference",
+      "work/R08-T042/inputs/syntax_error.sql"
+    ],
+    "expected_exit": 3,
+    "actual_exit": 3,
+    "checks": {
+      "exit status": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true
+    },
+    "tool_summary": {
+      "slug": "acronym",
+      "exit": 3,
+      "error": "sqlite3 exited with 1:\nParse error near line 2 of ./acronym.sql: near \";\": syntax error\n  UPDATE acronym SET result = ;\n                error here ---^"
+    },
+    "ok": true
+  }
+]

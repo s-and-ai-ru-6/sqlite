@@ -1,0 +1,463 @@
+[
+  {
+    "scenario": "mutant differs in tokens, not only formatting",
+    "ok": true
+  },
+  {
+    "scenario": "reference passes all 17 cases",
+    "args": [],
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "checks": {
+      "exit status": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true,
+      "17 cases executed": true
+    },
+    "runner_summary": {
+      "slug": "kindergarten-garden",
+      "executed": 17,
+      "passed": 17,
+      "cases": [
+        {
+          "name": "garden with single student",
+          "status": "pass"
+        },
+        {
+          "name": "different garden with single student",
+          "status": "pass"
+        },
+        {
+          "name": "garden with two students",
+          "status": "pass"
+        },
+        {
+          "name": "second student's garden",
+          "status": "pass"
+        },
+        {
+          "name": "third student's garden",
+          "status": "pass"
+        },
+        {
+          "name": "for Alice, first student's garden",
+          "status": "pass"
+        },
+        {
+          "name": "for Bob, second student's garden",
+          "status": "pass"
+        },
+        {
+          "name": "for Charlie",
+          "status": "pass"
+        },
+        {
+          "name": "for David",
+          "status": "pass"
+        },
+        {
+          "name": "for Eve",
+          "status": "pass"
+        },
+        {
+          "name": "for Fred",
+          "status": "pass"
+        },
+        {
+          "name": "for Ginny",
+          "status": "pass"
+        },
+        {
+          "name": "for Harriet",
+          "status": "pass"
+        },
+        {
+          "name": "for Ileana",
+          "status": "pass"
+        },
+        {
+          "name": "for Joseph",
+          "status": "pass"
+        },
+        {
+          "name": "for Kincaid, second to last student's garden",
+          "status": "pass"
+        },
+        {
+          "name": "for Larry, last student's garden",
+          "status": "pass"
+        }
+      ],
+      "failed": [],
+      "enabled_in_tests_toml": 17,
+      "exit": 0
+    },
+    "ok": true
+  },
+  {
+    "scenario": "mutant is rejected by the partial-garden cases",
+    "args": [
+      "--reference",
+      "work/R08-T043/inputs/fixed_width.sql"
+    ],
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "checks": {
+      "exit status": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true,
+      "exactly the 5 partial-garden cases reject it": true
+    },
+    "runner_summary": {
+      "slug": "kindergarten-garden",
+      "executed": 17,
+      "passed": 12,
+      "cases": [
+        {
+          "name": "garden with single student",
+          "status": "fail"
+        },
+        {
+          "name": "different garden with single student",
+          "status": "fail"
+        },
+        {
+          "name": "garden with two students",
+          "status": "fail"
+        },
+        {
+          "name": "second student's garden",
+          "status": "fail"
+        },
+        {
+          "name": "third student's garden",
+          "status": "fail"
+        },
+        {
+          "name": "for Alice, first student's garden",
+          "status": "pass"
+        },
+        {
+          "name": "for Bob, second student's garden",
+          "status": "pass"
+        },
+        {
+          "name": "for Charlie",
+          "status": "pass"
+        },
+        {
+          "name": "for David",
+          "status": "pass"
+        },
+        {
+          "name": "for Eve",
+          "status": "pass"
+        },
+        {
+          "name": "for Fred",
+          "status": "pass"
+        },
+        {
+          "name": "for Ginny",
+          "status": "pass"
+        },
+        {
+          "name": "for Harriet",
+          "status": "pass"
+        },
+        {
+          "name": "for Ileana",
+          "status": "pass"
+        },
+        {
+          "name": "for Joseph",
+          "status": "pass"
+        },
+        {
+          "name": "for Kincaid, second to last student's garden",
+          "status": "pass"
+        },
+        {
+          "name": "for Larry, last student's garden",
+          "status": "pass"
+        }
+      ],
+      "failed": [
+        {
+          "name": "garden with single student",
+          "message": "Result for \"RC\nGG\" and \"Alice\" is <radishes,clover> but should be <radishes,clover,grass,grass>"
+        },
+        {
+          "name": "different garden with single student",
+          "message": "Result for \"VC\nRC\" and \"Alice\" is <violets,clover> but should be <violets,clover,radishes,clover>"
+        },
+        {
+          "name": "garden with two students",
+          "message": "Result for \"VVCG\nVVRC\" and \"Bob\" is <clover,grass> but should be <clover,grass,radishes,clover>"
+        },
+        {
+          "name": "second student's garden",
+          "message": "Result for \"VVCCGG\nVVCCGG\" and \"Bob\" is <clover,clover> but should be <clover,clover,clover,clover>"
+        },
+        {
+          "name": "third student's garden",
+          "message": "Result for \"VVCCGG\nVVCCGG\" and \"Charlie\" is <grass,grass> but should be <grass,grass,grass,grass>"
+        }
+      ],
+      "enabled_in_tests_toml": 17,
+      "exit": 1
+    },
+    "ok": true
+  },
+  {
+    "scenario": "reference passes the smallest case alone",
+    "args": [
+      "--only",
+      "1fc316ed-17ab-4fba-88ef-3ae78296b692"
+    ],
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "checks": {
+      "exit status": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true
+    },
+    "runner_summary": {
+      "slug": "kindergarten-garden",
+      "executed": 1,
+      "passed": 1,
+      "cases": [
+        {
+          "name": "garden with single student",
+          "status": "pass"
+        }
+      ],
+      "failed": [],
+      "enabled_in_tests_toml": 17,
+      "exit": 0
+    },
+    "ok": true
+  },
+  {
+    "scenario": "mutant fails the smallest case alone",
+    "args": [
+      "--only",
+      "1fc316ed-17ab-4fba-88ef-3ae78296b692",
+      "--reference",
+      "work/R08-T043/inputs/fixed_width.sql"
+    ],
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "checks": {
+      "exit status": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true,
+      "named assertion fails": true
+    },
+    "runner_summary": {
+      "slug": "kindergarten-garden",
+      "executed": 1,
+      "passed": 0,
+      "cases": [
+        {
+          "name": "garden with single student",
+          "status": "fail"
+        }
+      ],
+      "failed": [
+        {
+          "name": "garden with single student",
+          "message": "Result for \"RC\nGG\" and \"Alice\" is <radishes,clover> but should be <radishes,clover,grass,grass>"
+        }
+      ],
+      "enabled_in_tests_toml": 17,
+      "exit": 1
+    },
+    "ok": true
+  },
+  {
+    "scenario": "learner stub is still unsolved",
+    "args": [
+      "--reference",
+      "exercises/practice/kindergarten-garden/kindergarten-garden.sql"
+    ],
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "checks": {
+      "exit status": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true
+    },
+    "runner_summary": {
+      "slug": "kindergarten-garden",
+      "executed": 17,
+      "passed": 0,
+      "cases": [
+        {
+          "name": "garden with single student",
+          "status": "fail"
+        },
+        {
+          "name": "different garden with single student",
+          "status": "fail"
+        },
+        {
+          "name": "garden with two students",
+          "status": "fail"
+        },
+        {
+          "name": "second student's garden",
+          "status": "fail"
+        },
+        {
+          "name": "third student's garden",
+          "status": "fail"
+        },
+        {
+          "name": "for Alice, first student's garden",
+          "status": "fail"
+        },
+        {
+          "name": "for Bob, second student's garden",
+          "status": "fail"
+        },
+        {
+          "name": "for Charlie",
+          "status": "fail"
+        },
+        {
+          "name": "for David",
+          "status": "fail"
+        },
+        {
+          "name": "for Eve",
+          "status": "fail"
+        },
+        {
+          "name": "for Fred",
+          "status": "fail"
+        },
+        {
+          "name": "for Ginny",
+          "status": "fail"
+        },
+        {
+          "name": "for Harriet",
+          "status": "fail"
+        },
+        {
+          "name": "for Ileana",
+          "status": "fail"
+        },
+        {
+          "name": "for Joseph",
+          "status": "fail"
+        },
+        {
+          "name": "for Kincaid, second to last student's garden",
+          "status": "fail"
+        },
+        {
+          "name": "for Larry, last student's garden",
+          "status": "fail"
+        }
+      ],
+      "failed": [
+        {
+          "name": "garden with single student",
+          "message": "Result for \"RC\nGG\" and \"Alice\" is <> but should be <radishes,clover,grass,grass>"
+        },
+        {
+          "name": "different garden with single student",
+          "message": "Result for \"VC\nRC\" and \"Alice\" is <> but should be <violets,clover,radishes,clover>"
+        },
+        {
+          "name": "garden with two students",
+          "message": "Result for \"VVCG\nVVRC\" and \"Bob\" is <> but should be <clover,grass,radishes,clover>"
+        },
+        {
+          "name": "second student's garden",
+          "message": "Result for \"VVCCGG\nVVCCGG\" and \"Bob\" is <> but should be <clover,clover,clover,clover>"
+        },
+        {
+          "name": "third student's garden",
+          "message": "Result for \"VVCCGG\nVVCCGG\" and \"Charlie\" is <> but should be <grass,grass,grass,grass>"
+        },
+        {
+          "name": "for Alice, first student's garden",
+          "message": "Result for \"VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV\" and \"Alice\" is <> but should be <violets,radishes,violets,radishes>"
+        },
+        {
+          "name": "for Bob, second student's garden",
+          "message": "Result for \"VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV\" and \"Bob\" is <> but should be <clover,grass,clover,clover>"
+        },
+        {
+          "name": "for Charlie",
+          "message": "Result for \"VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV\" and \"Charlie\" is <> but should be <violets,violets,clover,grass>"
+        },
+        {
+          "name": "for David",
+          "message": "Result for \"VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV\" and \"David\" is <> but should be <radishes,violets,clover,radishes>"
+        },
+        {
+          "name": "for Eve",
+          "message": "Result for \"VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV\" and \"Eve\" is <> but should be <clover,grass,radishes,grass>"
+        },
+        {
+          "name": "for Fred",
+          "message": "Result for \"VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV\" and \"Fred\" is <> but should be <grass,clover,violets,clover>"
+        },
+        {
+          "name": "for Ginny",
+          "message": "Result for \"VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV\" and \"Ginny\" is <> but should be <clover,grass,grass,clover>"
+        },
+        {
+          "name": "for Harriet",
+          "message": "Result for \"VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV\" and \"Harriet\" is <> but should be <violets,radishes,radishes,violets>"
+        },
+        {
+          "name": "for Ileana",
+          "message": "Result for \"VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV\" and \"Ileana\" is <> but should be <grass,clover,violets,clover>"
+        },
+        {
+          "name": "for Joseph",
+          "message": "Result for \"VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV\" and \"Joseph\" is <> but should be <violets,clover,violets,grass>"
+        },
+        {
+          "name": "for Kincaid, second to last student's garden",
+          "message": "Result for \"VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV\" and \"Kincaid\" is <> but should be <grass,clover,clover,grass>"
+        },
+        {
+          "name": "for Larry, last student's garden",
+          "message": "Result for \"VRCGVVRVCGGCCGVRGCVCGCGV\nVRCCCGCRRGVCGCRVVCVGCGCV\" and \"Larry\" is <> but should be <grass,violets,clover,violets>"
+        }
+      ],
+      "enabled_in_tests_toml": 17,
+      "exit": 1
+    },
+    "ok": true
+  },
+  {
+    "scenario": "empty test selection",
+    "args": [
+      "--only"
+    ],
+    "expected_exit": 2,
+    "actual_exit": 2,
+    "checks": {
+      "exit status": true,
+      "learner files unchanged": true,
+      "temp files cleaned up": true
+    },
+    "runner_summary": {
+      "slug": "kindergarten-garden",
+      "executed": 0,
+      "passed": 0,
+      "cases": [],
+      "failed": [],
+      "enabled_in_tests_toml": 17,
+      "exit": 2
+    },
+    "ok": true
+  }
+]

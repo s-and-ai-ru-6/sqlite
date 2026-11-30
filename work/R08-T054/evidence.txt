@@ -1,0 +1,19 @@
+R08-T054 evidence
+
+Tool versions:
+- SQLite: 3.54.0
+- Python: 3.12.16
+- jq: 1.7.1
+
+Readability refactor:
+- File: exercises/practice/bob/.meta/example.sql
+- Improvement: renamed is_silence to is_empty_after_trim and is_question to ends_with_question.
+- Improvement: renamed the boolean CTE from bools to classified.
+- Invariant comment: trimming is applied before reply classification.
+
+Before/after verification:
+- Enabled test entries: 26
+- Before-refactor passes: 26/26
+- Refactored passes: 26/26
+- Test status sequences: identical
+- The learner solution and public SQL interface were unchanged.

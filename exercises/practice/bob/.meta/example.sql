@@ -6,11 +6,12 @@ WITH
     FROM
       bob
   ),
-  bools AS (
+  -- Bob's reply depends on the normalized input, not whitespace that is outside the message.
+  classified AS (
     SELECT
       input,
-      trimmed = '' AS is_silence,
-      trimmed LIKE '%?' AS is_question,
+      trimmed = '' AS is_empty_after_trim,
+      trimmed LIKE '%?' AS ends_with_question,
       trimmed GLOB '*[a-zA-Z]*'
       AND trimmed = UPPER(trimmed) AS is_yelling
     FROM
@@ -19,14 +20,14 @@ WITH
 UPDATE bob
 SET
   reply = CASE
-    WHEN bools.is_silence THEN 'Fine. Be that way!'
-    WHEN bools.is_yelling
-    AND bools.is_question THEN 'Calm down, I know what I''m doing!'
-    WHEN bools.is_yelling THEN 'Whoa, chill out!'
-    WHEN bools.is_question THEN 'Sure.'
+    WHEN classified.is_empty_after_trim THEN 'Fine. Be that way!'
+    WHEN classified.is_yelling
+    AND classified.ends_with_question THEN 'Calm down, I know what I''m doing!'
+    WHEN classified.is_yelling THEN 'Whoa, chill out!'
+    WHEN classified.ends_with_question THEN 'Sure.'
     ELSE 'Whatever.'
   END
 FROM
-  bools
+  classified
 WHERE
-  bob.input = bools.input;
+  bob.input = classified.input;

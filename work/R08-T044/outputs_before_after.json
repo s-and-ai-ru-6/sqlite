@@ -1,0 +1,166 @@
+{
+  "before": [
+    {
+      "subject": "diaper",
+      "candidates": "[\"hello\",\"world\",\"zombies\",\"pants\"]",
+      "result": "[]"
+    },
+    {
+      "subject": "solemn",
+      "candidates": "[\"lemons\",\"cherry\",\"melons\"]",
+      "result": "[\"lemons\",\"melons\"]"
+    },
+    {
+      "subject": "good",
+      "candidates": "[\"dog\",\"goody\"]",
+      "result": "[]"
+    },
+    {
+      "subject": "listen",
+      "candidates": "[\"enlists\",\"google\",\"inlets\",\"banana\"]",
+      "result": "[\"inlets\"]"
+    },
+    {
+      "subject": "allergy",
+      "candidates": "[\"gallery\",\"ballerina\",\"regally\",\"clergy\",\"largely\",\"leading\"]",
+      "result": "[\"gallery\",\"regally\",\"largely\"]"
+    },
+    {
+      "subject": "nose",
+      "candidates": "[\"Eons\",\"ONES\"]",
+      "result": "[\"Eons\",\"ONES\"]"
+    },
+    {
+      "subject": "mass",
+      "candidates": "[\"last\"]",
+      "result": "[]"
+    },
+    {
+      "subject": "Orchestra",
+      "candidates": "[\"cashregister\",\"Carthorse\",\"radishes\"]",
+      "result": "[\"Carthorse\"]"
+    },
+    {
+      "subject": "Orchestra",
+      "candidates": "[\"cashregister\",\"carthorse\",\"radishes\"]",
+      "result": "[\"carthorse\"]"
+    },
+    {
+      "subject": "orchestra",
+      "candidates": "[\"cashregister\",\"Carthorse\",\"radishes\"]",
+      "result": "[\"Carthorse\"]"
+    },
+    {
+      "subject": "go",
+      "candidates": "[\"goGoGO\"]",
+      "result": "[]"
+    },
+    {
+      "subject": "tapper",
+      "candidates": "[\"patter\"]",
+      "result": "[]"
+    },
+    {
+      "subject": "BANANA",
+      "candidates": "[\"BANANA\"]",
+      "result": "[]"
+    },
+    {
+      "subject": "BANANA",
+      "candidates": "[\"Banana\"]",
+      "result": "[]"
+    },
+    {
+      "subject": "BANANA",
+      "candidates": "[\"banana\"]",
+      "result": "[]"
+    },
+    {
+      "subject": "LISTEN",
+      "candidates": "[\"LISTEN\",\"Silent\"]",
+      "result": "[\"Silent\"]"
+    }
+  ],
+  "after": [
+    {
+      "subject": "diaper",
+      "candidates": "[\"hello\",\"world\",\"zombies\",\"pants\"]",
+      "result": "[]"
+    },
+    {
+      "subject": "solemn",
+      "candidates": "[\"lemons\",\"cherry\",\"melons\"]",
+      "result": "[\"lemons\",\"melons\"]"
+    },
+    {
+      "subject": "good",
+      "candidates": "[\"dog\",\"goody\"]",
+      "result": "[]"
+    },
+    {
+      "subject": "listen",
+      "candidates": "[\"enlists\",\"google\",\"inlets\",\"banana\"]",
+      "result": "[\"inlets\"]"
+    },
+    {
+      "subject": "allergy",
+      "candidates": "[\"gallery\",\"ballerina\",\"regally\",\"clergy\",\"largely\",\"leading\"]",
+      "result": "[\"gallery\",\"regally\",\"largely\"]"
+    },
+    {
+      "subject": "nose",
+      "candidates": "[\"Eons\",\"ONES\"]",
+      "result": "[\"Eons\",\"ONES\"]"
+    },
+    {
+      "subject": "mass",
+      "candidates": "[\"last\"]",
+      "result": "[]"
+    },
+    {
+      "subject": "Orchestra",
+      "candidates": "[\"cashregister\",\"Carthorse\",\"radishes\"]",
+      "result": "[\"Carthorse\"]"
+    },
+    {
+      "subject": "Orchestra",
+      "candidates": "[\"cashregister\",\"carthorse\",\"radishes\"]",
+      "result": "[\"carthorse\"]"
+    },
+    {
+      "subject": "orchestra",
+      "candidates": "[\"cashregister\",\"Carthorse\",\"radishes\"]",
+      "result": "[\"Carthorse\"]"
+    },
+    {
+      "subject": "go",
+      "candidates": "[\"goGoGO\"]",
+      "result": "[]"
+    },
+    {
+      "subject": "tapper",
+      "candidates": "[\"patter\"]",
+      "result": "[]"
+    },
+    {
+      "subject": "BANANA",
+      "candidates": "[\"BANANA\"]",
+      "result": "[]"
+    },
+    {
+      "subject": "BANANA",
+      "candidates": "[\"Banana\"]",
+      "result": "[]"
+    },
+    {
+      "subject": "BANANA",
+      "candidates": "[\"banana\"]",
+      "result": "[]"
+    },
+    {
+      "subject": "LISTEN",
+      "candidates": "[\"LISTEN\",\"Silent\"]",
+      "result": "[\"Silent\"]"
+    }
+  ]
+}

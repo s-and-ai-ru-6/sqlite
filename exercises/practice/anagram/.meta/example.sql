@@ -1,6 +1,11 @@
-DROP TABLE IF EXISTS tmp;
+-- Two words are anagrams when they contain the same letters, ignoring case.
+-- So each word gets a "signature": its lowercase letters sorted
+-- alphabetically ("Stone" -> "enost"). A candidate is an anagram of the
+-- subject when the signatures are equal, unless the two words are the same
+-- word, ignoring case: a word is not its own anagram.
+DROP TABLE IF EXISTS word_signature;
 
-CREATE TEMPORARY TABLE tmp AS
+CREATE TEMPORARY TABLE word_signature AS
 SELECT
   CAST(word AS TEXT) word
 FROM
@@ -17,37 +22,39 @@ FROM
       JSON_EACH(candidates) j
   );
 
-ALTER TABLE tmp
-ADD s TEXT;
+ALTER TABLE word_signature
+ADD signature TEXT;
 
-UPDATE tmp
+UPDATE word_signature
 SET
-  s = (
+  signature = (
+    -- Split the word into single characters, then join the letters back
+    -- together in sorted order.
     WITH RECURSIVE
-      rcte (word, c) AS (
+      chars (rest, ch) AS (
         VALUES
           (word, '')
         UNION ALL
         SELECT
-          SUBSTR(word, 2),
-          SUBSTR(word, 1, 1)
+          SUBSTR(rest, 2),
+          SUBSTR(rest, 1, 1)
         FROM
-          rcte
+          chars
         WHERE
-          LENGTH(word) > 0
+          LENGTH(rest) > 0
       )
     SELECT
-      GROUP_CONCAT(c, '')
+      GROUP_CONCAT(ch, '')
     FROM
       (
         SELECT
-          c
+          ch
         FROM
-          rcte
+          chars
         WHERE
-          UNICODE(c) BETWEEN UNICODE('a') AND UNICODE('z')
+          UNICODE(ch) BETWEEN UNICODE('a') AND UNICODE('z')
         ORDER BY
-          c
+          ch
       )
   );
 
@@ -63,20 +70,20 @@ SET
           candidate,
           (
             SELECT
-              s
+              signature
             FROM
-              tmp
+              word_signature
             WHERE
               LOWER(subject) = word
-          ) AS a,
+          ) AS subject_signature,
           (
             SELECT
-              s
+              signature
             FROM
-              tmp
+              word_signature
             WHERE
               LOWER(candidate) = word
-          ) AS b
+          ) AS candidate_signature
         FROM
           (
             SELECT
@@ -87,6 +94,6 @@ SET
           )
       )
     WHERE
-      a = b
+      subject_signature = candidate_signature
       AND LOWER(subject) <> LOWER(candidate)
   );

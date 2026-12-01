@@ -1,0 +1,48 @@
+Temporary directory: /tmp/r08-t049-ycgn4qu9
+Executed cases: 9
+pass: year not divisible by 4 in common year
+pass: year divisible by 2, not divisible by 4 in common year
+pass: year divisible by 4, not divisible by 100 in leap year
+pass: year divisible by 4 and 5 is still a leap year
+pass: year divisible by 100, not divisible by 400 in common year
+pass: year divisible by 100 but not by 3 is still not a leap year
+pass: year divisible by 400 is leap year
+pass: year divisible by 400 but not by 125 is still a leap year
+pass: year divisible by 200, not divisible by 400 in common year
+Reference tests: 9/9 passed
+PASS: Temporary directory cleaned
+PASS: Correct reference
+
+Temporary directory: /tmp/r08-t049-i90a8jer
+Executed cases: 9
+pass: year not divisible by 4 in common year
+pass: year divisible by 2, not divisible by 4 in common year
+fail: year divisible by 4, not divisible by 100 in leap year
+fail: year divisible by 4 and 5 is still a leap year
+pass: year divisible by 100, not divisible by 400 in common year
+pass: year divisible by 100 but not by 3 is still not a leap year
+fail: year divisible by 400 is leap year
+fail: year divisible by 400 but not by 125 is still a leap year
+pass: year divisible by 200, not divisible by 400 in common year
+Reference tests: 5/9 passed
+FAIL: Test assertion failed
+PASS: Incorrect reference rejected
+
+Temporary directory: /tmp/r08-t049-awhh9gtf
+FAIL: Child exit code 1:
+PASS: Child process failure detected
+
+Temporary directory: /tmp/r08-t049-cha96brk
+FAIL: Zero enabled tests
+PASS: Zero enabled tests rejected
+
+Temporary directory: /tmp/r08-t049-nqn0_jj0
+Executed cases: 0
+FAIL: Zero executed tests
+PASS: Zero executed tests rejected
+
+Temporary directory: /tmp/r08-t049-js90qdfg
+FAIL: Execution interrupted
+PASS: Interrupted execution and cleanup
+PASS: All original file hashes unchanged
+ALL CHECKS PASSED

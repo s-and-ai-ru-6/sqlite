@@ -1,0 +1,25 @@
+{
+  "task": "R08-T059",
+  "tool_versions": {
+    "sqlite3": "3.54.0 2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2be5373aapl (64-bit)",
+    "python3": "3.9.6"
+  },
+  "learner_hashes_unchanged": true,
+  "runs": [
+    {
+      "case": "real_reference",
+      "returncode": 0,
+      "stdout": "PASS: 18/18 cases passed"
+    },
+    {
+      "case": "failing_reference",
+      "returncode": 1,
+      "stderr": "FAIL: 18/18 case(s) failed"
+    },
+    {
+      "case": "empty_test_selection",
+      "returncode": 1,
+      "stderr": "FAIL: 1/1 case(s) failed"
+    }
+  ]
+}

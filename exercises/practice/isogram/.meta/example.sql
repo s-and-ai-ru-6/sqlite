@@ -1,3 +1,12 @@
+-- Complexity: n is the number of characters in one input phrase.
+-- The recursive CTE generates n + 1 rows, including the initial row.
+-- Repeated LENGTH and positional SUBSTR calls may require scanning
+-- the phrase repeatedly, resulting in quadratic character work.
+-- DISTINCT and GROUP BY introduce additional grouping costs.
+-- Invariant: an isogram has equal total and distinct letter counts.
+-- ASCII letters are normalized to lowercase; spaces and hyphens
+-- are excluded from the letter counts.
+
 WITH RECURSIVE
   chars (phrase, idx, char) AS (
     SELECT

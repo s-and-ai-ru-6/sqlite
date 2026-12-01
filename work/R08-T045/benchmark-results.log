@@ -1,0 +1,9 @@
+Size:   64 | isogram     | Runs: 7 | Median: 0.297061 ms | PASS
+Size:   64 | non-isogram | Runs: 7 | Median: 0.289159 ms | PASS
+Size:  256 | isogram     | Runs: 7 | Median: 0.563717 ms | PASS
+Size:  256 | non-isogram | Runs: 7 | Median: 0.549447 ms | PASS
+Size: 1024 | isogram     | Runs: 7 | Median: 3.742491 ms | PASS
+Size: 1024 | non-isogram | Runs: 7 | Median: 3.736421 ms | PASS
+SQLite runtime: 3.45.1
+Timed measurements: 42
+ALL BENCHMARK CHECKS PASSED

@@ -1,0 +1,7 @@
+size,case,repetitions,median_ms
+64,isogram,7,0.297061
+64,non-isogram,7,0.289159
+256,isogram,7,0.563717
+256,non-isogram,7,0.549447
+1024,isogram,7,3.742491
+1024,non-isogram,7,3.736421

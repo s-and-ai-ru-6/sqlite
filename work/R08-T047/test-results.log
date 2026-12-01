@@ -1,0 +1,16 @@
+PASS: union-all
+PASS: union
+PASS: slices of one from one
+PASS: slices of one from two
+PASS: slices of two
+PASS: slices of two overlap
+PASS: slices can include duplicates
+PASS: slices of a long series
+PASS: slice length is too large
+PASS: slice length is way too large
+PASS: slice length cannot be zero
+PASS: slice length cannot be negative
+PASS: empty series is invalid
+Reference tests: 11/11 passed
+PASS: Learner solution unchanged
+ALL CHECKS PASSED

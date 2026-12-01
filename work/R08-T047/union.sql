@@ -1,0 +1,1 @@
+SELECT '77' AS slice UNION SELECT '77';

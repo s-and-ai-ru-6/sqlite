@@ -1,0 +1,17 @@
+PASS: solution -> resistor-color-duo.sql
+PASS: test -> resistor-color-duo_test.sql
+PASS: example -> .meta/example.sql
+PASS: editor -> data.csv
+Metadata validation passed: 4 files
+PASS: missing-reference.json correctly rejected
+PASS: missing-test.json correctly rejected
+PASS: outside-exercise.json correctly rejected
+PASS: Brown and black
+PASS: Blue and grey
+PASS: Yellow and violet
+PASS: White and red
+PASS: Orange and orange
+PASS: Black and brown, one-digit
+Reference tests: 6/6 passed
+PASS: Learner solution unchanged
+ALL CHECKS PASSED
